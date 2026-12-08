@@ -3,13 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>More About Me | Ann Nicole M. Diamante</title>
+    <title>My World | Ann Nicole M. Diamante</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Poppins:wght@300;400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Poppins:wght@300;400;500;600;700&display=swap');
 
         @font-face {
             font-family: 'Peristiwa';
             src: url('peristiwa.otf') format('opentype');
+            font-weight: normal;
+            font-style: normal;
         }
 
         :root {
@@ -18,1274 +20,1082 @@
             --rosy-pink: #f9d0e3;
             --espresso-brown: #3c2115;
             --text-body: #593a2c;
-            --surface-white: #ffffff;
-            --topbar-bg: rgba(254, 248, 238, 0.95);
-            --card-shadow: rgba(60, 33, 21, 0.06);
-            --card-shadow-hover: rgba(60, 33, 21, 0.12);
-            --book-shadow: rgba(60, 33, 21, 0.14);
-            --btn-primary-hover: #563222;
-            --firefly-color: #fff6cf;
-            --firefly-glow: rgba(255, 224, 150, 0.85);
+            --card-bg: #ffffff;
+            --soft-panel: #fdf6ec;
+            --border-pink: #f4c6dc;
+            --shadow-tint: rgba(60, 33, 21, 0.06);
+            --stage-bg: #f8eed4;
         }
 
-        html.dark-mode {
-            --bg-cream: #3a314e;
-            --blush-pink: #312844;
-            --rosy-pink: #6a587a;
-            --espresso-brown: #f6e7ef;
-            --text-body: #e5d6e2;
-            --surface-white: #473c5e;
-            --topbar-bg: rgba(58, 49, 78, 0.94);
-            --card-shadow: rgba(15, 11, 24, 0.24);
-            --card-shadow-hover: rgba(15, 11, 24, 0.36);
-            --book-shadow: rgba(15, 11, 24, 0.36);
-            --btn-primary-hover: #f9d0e3;
-            --firefly-color: #fff3bd;
-            --firefly-glow: rgba(255, 214, 130, 0.92);
+        body.dark-mode {
+            --bg-cream: #151221;
+            --blush-pink: #221c35;
+            --rosy-pink: #3a2d4c;
+            --espresso-brown: #f6e7ee;
+            --text-body: #d8c6d0;
+            --card-bg: #1d182d;
+            --soft-panel: #251f38;
+            --border-pink: #4a385c;
+            --shadow-tint: rgba(0, 0, 0, 0.32);
+            --stage-bg: #2a233f;
         }
 
-        html {
-            scroll-behavior: smooth;
+        * {
+            box-sizing: border-box;
         }
 
         body {
+            margin: 0;
+            padding: 0;
             font-family: 'Poppins', sans-serif;
             background-color: var(--bg-cream);
             color: var(--text-body);
-            margin: 0;
-            padding: 0;
-            line-height: 1.7;
-            overflow-x: hidden;
-            transition: background-color 0.35s ease, color 0.35s ease;
+            line-height: 1.65;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
 
-        .fireflies-layer {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 60;
-            overflow: hidden;
-        }
-
-        html:not(.dark-mode) .fireflies-layer {
-            display: none;
-        }
-
-        .firefly {
-            position: absolute;
-            border-radius: 50%;
-            background: radial-gradient(circle, var(--firefly-color) 0%, var(--firefly-glow) 45%, rgba(255, 224, 150, 0) 75%);
-            box-shadow: 0 0 10px var(--firefly-glow), 0 0 18px rgba(255, 205, 230, 0.35);
-            opacity: 0;
-            pointer-events: auto;
-            cursor: pointer;
-            will-change: transform, opacity;
-            animation: fireflyDrift var(--drift-duration, 14s) ease-in-out var(--drift-delay, 0s) infinite;
-        }
-
-        .firefly.is-touched {
-            animation: fireflyPulse 0.75s ease-out forwards;
-        }
-
-        @keyframes fireflyDrift {
-            0% {
-                opacity: 0;
-                transform: translate3d(0, 12px, 0) scale(0.75);
-            }
-            20% {
-                opacity: var(--peak-opacity, 0.65);
-            }
-            50% {
-                opacity: calc(var(--peak-opacity, 0.65) * 0.45);
-                transform: translate3d(var(--drift-x, 18px), calc(var(--drift-y, -24px) * 0.5), 0) scale(1.08);
-            }
-            80% {
-                opacity: var(--peak-opacity, 0.65);
-            }
-            100% {
-                opacity: 0;
-                transform: translate3d(calc(var(--drift-x, 18px) * -0.45), var(--drift-y, -24px), 0) scale(0.8);
-            }
-        }
-
-        @keyframes fireflyPulse {
-            0% {
-                opacity: 0.95;
-                transform: scale(1);
-                box-shadow: 0 0 14px var(--firefly-glow), 0 0 24px rgba(255, 224, 150, 0.75);
-            }
-            50% {
-                opacity: 1;
-                transform: scale(1.75);
-                box-shadow: 0 0 20px var(--firefly-glow), 0 0 36px rgba(255, 205, 230, 0.85);
-            }
-            100% {
-                opacity: 0;
-                transform: scale(0.85);
-                box-shadow: 0 0 8px var(--firefly-glow);
-            }
-        }
-
+        /* Top Navigation Bar */
         .top-bar {
-            background-color: var(--topbar-bg);
-            backdrop-filter: blur(8px);
-            border-bottom: 1px solid var(--rosy-pink);
-            padding: 12px 28px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 14px;
             position: sticky;
             top: 0;
-            z-index: 100;
-            transition: background-color 0.35s ease, border-color 0.35s ease;
-        }
-
-        .brand-group {
+            z-index: 50;
+            background-color: var(--bg-cream);
+            border-bottom: 1px solid var(--border-pink);
+            padding: 14px 28px;
             display: flex;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
+            justify-content: space-between;
+            gap: 16px;
         }
 
-        .back-link {
+        .back-pill {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
-            text-decoration: none;
-            font-size: 0.8em;
-            font-weight: 600;
-            color: var(--espresso-brown);
-            background-color: var(--surface-white);
-            border: 1.5px solid var(--rosy-pink);
-            padding: 5px 13px;
+            gap: 8px;
+            padding: 8px 18px;
             border-radius: 999px;
-            transition: transform 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
-        }
-
-        .back-link:hover {
-            background-color: var(--blush-pink);
-            border-color: var(--espresso-brown);
-            transform: translateX(-2px);
-        }
-
-        .brand-name {
-            font-weight: 600;
+            border: 1.5px solid var(--border-pink);
+            background-color: var(--card-bg);
             color: var(--espresso-brown);
-            font-size: 0.9em;
-            letter-spacing: 0.5px;
             text-decoration: none;
-            white-space: nowrap;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: transform 0.2s ease, background-color 0.2s ease;
         }
 
-        .top-bar-right {
+        .back-pill:hover {
+            transform: translateX(-2px);
+            background-color: var(--blush-pink);
+        }
+
+        .top-nav-right {
             display: flex;
             align-items: center;
+            gap: 12px;
             flex-wrap: wrap;
-            gap: 10px;
         }
 
         .nav-links {
-            display: inline-flex;
+            display: flex;
             align-items: center;
+            gap: 8px;
             flex-wrap: wrap;
-            gap: 4px;
-            padding: 4px 6px;
-            background-color: var(--surface-white);
-            border: 1.5px solid var(--rosy-pink);
-            border-radius: 999px;
-            box-shadow: 0 3px 12px var(--card-shadow);
-            transition: background-color 0.35s ease, border-color 0.35s ease;
         }
 
         .nav-links a {
-            position: relative;
             text-decoration: none;
-            color: var(--text-body);
-            font-size: 0.78em;
+            color: var(--espresso-brown);
+            font-size: 0.84rem;
             font-weight: 500;
-            padding: 5px 12px;
+            padding: 6px 12px;
             border-radius: 999px;
-            white-space: nowrap;
-            transition: color 0.2s ease, background-color 0.2s ease;
+            transition: background-color 0.2s ease;
         }
 
-        .nav-links a:hover,
-        .nav-links a:focus-visible {
-            color: var(--espresso-brown);
-            background-color: var(--blush-pink);
-            outline: none;
-        }
-
-        .nav-links a.is-active {
-            color: var(--espresso-brown);
-            font-weight: 600;
+        .nav-links a:hover {
             background-color: var(--blush-pink);
         }
 
         .theme-toggle {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background-color: var(--surface-white);
+            border: 1.5px solid var(--border-pink);
+            background: var(--card-bg);
             color: var(--espresso-brown);
-            border: 1.5px solid var(--rosy-pink);
             border-radius: 999px;
-            padding: 6px 14px;
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.78em;
-            font-weight: 500;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: transform 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
-        }
-
-        .theme-toggle:hover {
-            background-color: var(--blush-pink);
-            transform: translateY(-1px);
-        }
-
-        .hero {
-            background-color: var(--blush-pink);
-            background-image: repeating-linear-gradient(
-                90deg,
-                rgba(249, 208, 227, 0.22) 0px,
-                rgba(249, 208, 227, 0.22) 18px,
-                transparent 18px,
-                transparent 44px
-            );
-            padding: 86px 20px 96px;
-            text-align: center;
-            transition: background-color 0.35s ease;
-        }
-
-        .hero-eyebrow {
-            font-size: 0.85em;
-            font-weight: 600;
-            letter-spacing: 2.2px;
-            text-transform: uppercase;
-            color: var(--espresso-brown);
-            opacity: 0.82;
-            margin: 0 0 12px 0;
-        }
-
-        .world-title {
-            font-family: 'Peristiwa', cursive;
-            font-size: 8.2em;
-            color: var(--espresso-brown);
-            margin: 0 0 14px 0;
-            font-weight: normal;
-            line-height: 1.05;
-        }
-
-        .hero-subtitle {
-            max-width: 540px;
-            margin: 0 auto;
-            font-size: 0.98em;
-            color: var(--text-body);
-        }
-
-        .section-band {
-            padding: 72px 20px;
-            scroll-margin-top: 68px;
-            transition: background-color 0.35s ease;
-        }
-
-        .bg-cream {
-            background-color: var(--bg-cream);
-        }
-
-        .bg-pink {
-            background-color: var(--blush-pink);
-        }
-
-        .container {
-            max-width: 1080px;
-            margin: 0 auto;
-        }
-
-        .section-heading {
-            text-align: center;
-            font-size: 1.9em;
-            color: var(--espresso-brown);
-            margin: 0 0 36px 0;
-        }
-
-        /* Little Details About Me */
-        .details-grid {
-            display: grid;
-            grid-template-columns: 0.95fr 1.25fr;
-            gap: 24px;
-            align-items: stretch;
-        }
-
-        .details-right-col {
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-        }
-
-        .surface-card {
-            background-color: var(--surface-white);
-            border: 1.5px solid var(--rosy-pink);
-            border-radius: 20px;
-            padding: 26px;
-            box-shadow: 0 10px 28px var(--card-shadow);
-            transition: background-color 0.35s ease, border-color 0.35s ease;
-        }
-
-        .mbti-card {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            justify-content: center;
-        }
-
-        .mbti-img {
-            max-height: 220px;
-            width: auto;
-            max-width: 100%;
-            object-fit: contain;
-            border-radius: 14px;
-            margin-bottom: 14px;
-        }
-
-        .mbti-title {
-            margin: 0 0 8px 0;
-            font-size: 1.25em;
-            font-weight: 600;
-            color: var(--espresso-brown);
-        }
-
-        .mbti-desc {
-            margin: 0;
-            font-size: 0.9em;
-            color: var(--text-body);
-            line-height: 1.65;
-        }
-
-        .card-label {
-            margin: 0 0 10px 0;
-            font-size: 1.15em;
-            font-weight: 600;
-            color: var(--espresso-brown);
-        }
-
-        .info-list {
-            margin: 0;
-            padding: 0;
-            list-style: none;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-        }
-
-        .info-pill {
-            background-color: var(--bg-cream);
-            border: 1px solid var(--rosy-pink);
-            border-radius: 14px;
-            padding: 12px 14px;
-        }
-
-        .info-pill strong {
-            display: block;
-            font-size: 0.72em;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: var(--espresso-brown);
-            opacity: 0.72;
-            margin-bottom: 4px;
-        }
-
-        .info-pill span {
-            font-size: 0.9em;
-            font-weight: 500;
-            color: var(--espresso-brown);
-        }
-
-        .palette-swatches {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-            margin-top: 12px;
-        }
-
-        .swatch-item {
-            background-color: var(--bg-cream);
-            border: 1px solid var(--rosy-pink);
-            border-radius: 14px;
-            padding: 12px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .swatch-circle {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            flex-shrink: 0;
-            border: 1.5px solid var(--rosy-pink);
-        }
-
-        .swatch-name {
-            font-size: 0.85em;
-            font-weight: 600;
-            color: var(--espresso-brown);
-            margin: 0;
-        }
-
-        .swatch-note {
-            font-size: 0.74em;
-            color: var(--text-body);
-            opacity: 0.8;
-            margin: 0;
-        }
-
-        /* My Favorites */
-        .favorites-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 28px;
-        }
-
-        .carousel-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-
-        .carousel-controls {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .ctrl-btn {
-            background-color: var(--bg-cream);
-            color: var(--espresso-brown);
-            border: 1.5px solid var(--espresso-brown);
-            border-radius: 999px;
-            padding: 6px 14px;
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.8em;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s ease, color 0.2s ease;
-        }
-
-        .ctrl-btn:hover {
-            background-color: var(--espresso-brown);
-            color: var(--bg-cream);
-        }
-
-        .ctrl-counter {
-            font-size: 0.8em;
-            font-weight: 600;
-            color: var(--text-body);
-            min-width: 46px;
-            text-align: center;
-        }
-
-        .fav-single-stage {
-            background-color: var(--bg-cream);
-            border: 1.5px dashed var(--rosy-pink);
-            border-radius: 16px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            gap: 12px;
-        }
-
-        .fav-single-frame {
-            width: 100%;
-            max-width: 440px;
-            aspect-ratio: 16 / 10;
-            border-radius: 14px;
-            overflow: hidden;
-            background-color: var(--surface-white);
-            border: 1px solid var(--rosy-pink);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .fav-single-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .fav-caption {
-            margin: 0;
-            font-size: 0.92em;
-            font-weight: 500;
-            color: var(--espresso-brown);
-        }
-
-        .posters-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-
-        .poster-card {
-            background-color: var(--bg-cream);
-            border: 1.5px solid var(--rosy-pink);
-            border-radius: 16px;
-            padding: 12px;
-            text-align: center;
-        }
-
-        .poster-frame {
-            width: 100%;
-            aspect-ratio: 2 / 3;
-            border-radius: 12px;
-            overflow: hidden;
-            background-color: var(--surface-white);
-            border: 1px dashed var(--rosy-pink);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 10px;
-            font-size: 0.8em;
-            color: var(--text-body);
-        }
-
-        .poster-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .poster-title {
-            margin: 0;
-            font-size: 0.92em;
-            font-weight: 600;
-            color: var(--espresso-brown);
-        }
-
-        .bookshelf-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-        }
-
-        .book-slot {
-            background-color: var(--bg-cream);
-            border-left: 5px solid var(--espresso-brown);
-            border-top: 1px solid var(--rosy-pink);
-            border-right: 1px solid var(--rosy-pink);
-            border-bottom: 1px solid var(--rosy-pink);
-            border-radius: 12px;
-            padding: 14px 16px;
-            font-size: 0.88em;
-            font-weight: 500;
-            color: var(--espresso-brown);
-        }
-
-        /* My Playlists & On-Repeats */
-        .music-layout {
-            display: grid;
-            grid-template-columns: 1fr 1.35fr;
-            gap: 24px;
-            align-items: start;
-        }
-
-        .spotify-box {
-            background-color: var(--bg-cream);
-            border: 1.5px dashed var(--rosy-pink);
-            border-radius: 16px;
-            padding: 24px;
-            text-align: center;
-        }
-
-        .music-sub-block {
-            margin-bottom: 22px;
-        }
-
-        .music-sub-block:last-child {
-            margin-bottom: 0;
-        }
-
-        .music-sub-title {
-            margin: 0 0 12px 0;
-            font-size: 0.95em;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.7px;
-            color: var(--espresso-brown);
-        }
-
-        .track-cards-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-        }
-
-        .spotify-media-card {
-            display: flex;
-            flex-direction: column;
-            text-decoration: none;
-            background-color: var(--bg-cream);
-            border: 1.5px solid var(--rosy-pink);
-            border-radius: 14px;
-            padding: 10px;
-            color: inherit;
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-
-        .spotify-media-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--espresso-brown);
-        }
-
-        .spotify-cover {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            border-radius: 10px;
-            object-fit: cover;
-            background-color: var(--surface-white);
-            border: 1px dashed var(--rosy-pink);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.75em;
-            color: var(--text-body);
-            margin-bottom: 8px;
-            overflow: hidden;
-        }
-
-        .spotify-cover img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .spotify-track-title {
-            font-size: 0.84em;
-            font-weight: 600;
-            color: var(--espresso-brown);
-            line-height: 1.3;
-        }
-
-        .spotify-track-sub {
-            font-size: 0.74em;
-            color: var(--text-body);
-            opacity: 0.8;
-        }
-
-        /* My Photography & Art */
-        .art-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 24px;
-        }
-
-        .art-stage {
-            width: 100%;
-            aspect-ratio: 4 / 3;
-            border-radius: 14px;
-            overflow: hidden;
-            background-color: var(--bg-cream);
-            border: 1.5px dashed var(--rosy-pink);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 10px;
-            font-size: 0.85em;
-            color: var(--text-body);
-        }
-
-        .art-stage img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .art-caption {
-            margin: 0 0 12px 0;
-            font-size: 0.88em;
-            color: var(--text-body);
-        }
-
-        /* Hobbies & Affirmations Jar */
-        .hobbies-jar-grid {
-            display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
-            gap: 24px;
-            align-items: start;
-        }
-
-        .hobbies-list {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-        }
-
-        .hobby-box {
-            background-color: var(--bg-cream);
-            border: 1px solid var(--rosy-pink);
-            border-radius: 14px;
-            padding: 14px 16px;
-            font-size: 0.9em;
-            font-weight: 500;
-            color: var(--espresso-brown);
-        }
-
-        .jar-quote-box {
-            background-color: var(--bg-cream);
-            border: 1.5px solid var(--rosy-pink);
-            border-radius: 16px;
-            padding: 20px;
-            margin: 14px 0 16px;
-            font-size: 0.92em;
-            color: var(--espresso-brown);
-            min-height: 68px;
-            display: flex;
-            align-items: center;
-        }
-
-        .btn-primary {
-            background-color: var(--espresso-brown);
-            color: var(--bg-cream);
-            border: none;
-            border-radius: 999px;
-            padding: 10px 20px;
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.86em;
+            padding: 7px 14px;
+            font-family: inherit;
+            font-size: 0.84rem;
             font-weight: 600;
             cursor: pointer;
             transition: background-color 0.2s ease, transform 0.2s ease;
         }
 
-        .btn-primary:hover {
-            background-color: var(--btn-primary-hover);
+        .theme-toggle:hover {
+            background: var(--blush-pink);
+            transform: translateY(-1px);
+        }
+
+        /* Striped Pink Hero Banner (Image 6) */
+        .hero-wrapper {
+            background-image: repeating-linear-gradient(
+                90deg,
+                var(--blush-pink) 0px,
+                var(--blush-pink) 24px,
+                #ffd9ec 24px,
+                #ffd9ec 48px
+            );
+            padding: 58px 20px 64px;
+            border-bottom: 1px solid var(--border-pink);
+        }
+
+        body.dark-mode .hero-wrapper {
+            background-image: repeating-linear-gradient(
+                90deg,
+                #221c35 0px,
+                #221c35 24px,
+                #28213e 24px,
+                #28213e 48px
+            );
+        }
+
+        .hero-card {
+            position: relative;
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 48px 32px 42px;
+            text-align: center;
+            box-shadow: 0 12px 30px var(--shadow-tint);
+            border: 1px solid var(--border-pink);
+        }
+
+        /* Notched Ribbon Badge Overlapping Top Center (Image 6) */
+        .hero-ribbon {
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--rosy-pink);
+            color: var(--espresso-brown);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 6px 24px;
+            border-radius: 6px;
+            box-shadow: 0 4px 10px rgba(60, 33, 21, 0.1);
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        .hero-ribbon::before,
+        .hero-ribbon::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            width: 14px;
+            height: 100%;
+            background: #f3bdd6;
+            z-index: -1;
+        }
+
+        .hero-ribbon::before {
+            left: -10px;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 35% 50%);
+        }
+
+        .hero-ribbon::after {
+            right: -10px;
+            clip-path: polygon(0 0, 100% 0, 65% 50%, 100% 100%, 0 100%);
+        }
+
+        body.dark-mode .hero-ribbon {
+            background: #4b355e;
+            color: #f8e9f1;
+        }
+
+        body.dark-mode .hero-ribbon::before,
+        body.dark-mode .hero-ribbon::after {
+            background: #3a284a;
+        }
+
+        .hero-kicker {
+            margin: 0 0 6px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: var(--text-body);
+            opacity: 0.85;
+        }
+
+        .hero-title {
+            font-family: 'Peristiwa', 'Pinyon Script', cursive;
+            font-size: clamp(4.2rem, 9vw, 6.8rem);
+            font-weight: normal;
+            line-height: 1.05;
+            color: var(--espresso-brown);
+            margin: 0 0 14px;
+        }
+
+        .hero-subtitle {
+            max-width: 470px;
+            margin: 0 auto;
+            font-size: 0.98rem;
+            color: var(--text-body);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 46px 20px 80px;
+            display: flex;
+            flex-direction: column;
+            gap: 48px;
+        }
+
+        .section-heading {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--espresso-brown);
+            margin: 0 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-heading::after {
+            content: '';
+            flex: 1;
+            height: 1.5px;
+            background: var(--border-pink);
+            border-radius: 2px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-pink);
+            border-radius: 20px;
+            padding: 26px;
+            box-shadow: 0 10px 26px var(--shadow-tint);
+        }
+
+        .card-title {
+            margin: 0 0 16px;
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: var(--espresso-brown);
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            align-items: start;
+        }
+
+        /* Section 1: Little Details About Me */
+        .mbti-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+        }
+
+        .mbti-avatar {
+            width: 140px;
+            height: 140px;
+            object-fit: contain;
+            border-radius: 16px;
+            background: var(--soft-panel);
+            padding: 10px;
+            border: 1px dashed var(--border-pink);
+        }
+
+        .mbti-badge {
+            background: var(--blush-pink);
+            color: var(--espresso-brown);
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 6px 18px;
+            border-radius: 999px;
+        }
+
+        .facts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .fact-item {
+            background: var(--soft-panel);
+            border: 1px dashed var(--border-pink);
+            border-radius: 12px;
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.92rem;
+        }
+
+        .fact-label {
+            font-weight: 600;
+            color: var(--espresso-brown);
+        }
+
+        .palette-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .swatch {
+            border-radius: 12px;
+            padding: 14px 8px;
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid var(--border-pink);
+            background: var(--soft-panel);
+            color: var(--espresso-brown);
+        }
+
+        .swatch-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin: 0 auto 6px;
+            border: 1.5px solid var(--espresso-brown);
+        }
+
+        /* Carousel / Slideshow Styled Like Image 1 */
+        .carousel-frame {
+            border: 1px solid var(--border-pink);
+            border-radius: 18px;
+            padding: 14px;
+            background: var(--card-bg);
+        }
+
+        .carousel-inner-dashed {
+            border: 1px dashed var(--border-pink);
+            border-radius: 14px;
+            padding: 12px;
+        }
+
+        .carousel-stage {
+            position: relative;
+            background: var(--stage-bg);
+            border-radius: 12px;
+            min-height: 250px;
+            padding: 36px 56px 44px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .carousel-counter {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--card-bg);
+            color: var(--espresso-brown);
+            border: 1px solid var(--border-pink);
+            border-radius: 12px;
+            padding: 4px 12px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1.5px solid var(--espresso-brown);
+            background: var(--bg-cream);
+            color: var(--espresso-brown);
+            font-size: 1.15rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+            z-index: 3;
+        }
+
+        .carousel-arrow:hover {
+            background: var(--blush-pink);
+            transform: translateY(-50%) scale(1.06);
+        }
+
+        .carousel-arrow.prev {
+            left: 12px;
+        }
+
+        .carousel-arrow.next {
+            right: 12px;
+        }
+
+        .carousel-slide {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .carousel-slide.active {
+            display: flex;
+        }
+
+        .slide-media-box {
+            width: 100%;
+            max-width: 340px;
+            height: 170px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-pink);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            font-size: 0.92rem;
+            color: var(--text-body);
+        }
+
+        .slide-caption {
+            margin: 0;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--espresso-brown);
+        }
+
+        .poster-trio {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            width: 100%;
+        }
+
+        .poster-slot {
+            background: var(--card-bg);
+            border: 1px solid var(--border-pink);
+            border-radius: 12px;
+            padding: 14px 10px;
+            min-height: 155px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.84rem;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card-bg);
+            border: 1px solid var(--border-pink);
+            border-radius: 999px;
+            padding: 5px 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            border: none;
+            padding: 0;
+            background: var(--rosy-pink);
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .carousel-dot.active {
+            background: var(--espresso-brown);
+            transform: scale(1.15);
+        }
+
+        /* Cozy Stacked Bookshelf (Restored Stacked Layout) */
+        .bookshelf-stack-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 8px;
+        }
+
+        .book-stack {
+            width: 100%;
+            max-width: 560px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .stacked-book {
+            position: relative;
+            width: 92%;
+            background: var(--soft-panel);
+            border: 1.5px solid var(--border-pink);
+            border-left: 10px solid var(--espresso-brown);
+            border-right: 6px solid var(--rosy-pink);
+            border-radius: 8px 12px 12px 8px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: 0 4px 10px var(--shadow-tint);
+            transition: transform 0.2s ease;
+        }
+
+        .stacked-book:nth-child(1) {
+            width: 86%;
+            transform: translateX(-6px);
+            background: var(--blush-pink);
+        }
+
+        .stacked-book:nth-child(2) {
+            width: 94%;
+            transform: translateX(8px);
+            background: var(--soft-panel);
+        }
+
+        .stacked-book:nth-child(3) {
+            width: 90%;
+            transform: translateX(-3px);
+            background: #f8eed4;
+        }
+
+        body.dark-mode .stacked-book:nth-child(3) {
+            background: #2a233f;
+        }
+
+        .stacked-book:hover {
+            transform: translateY(-2px) scale(1.01);
+        }
+
+        .book-spine-title {
+            font-weight: 600;
+            font-size: 0.94rem;
+            color: var(--espresso-brown);
+        }
+
+        .book-spine-author {
+            font-size: 0.82rem;
+            color: var(--text-body);
+            opacity: 0.85;
+        }
+
+        .shelf-plank {
+            width: 100%;
+            max-width: 620px;
+            height: 12px;
+            margin-top: 4px;
+            background: var(--rosy-pink);
+            border: 1.5px solid var(--border-pink);
+            border-radius: 999px;
+            box-shadow: 0 6px 14px var(--shadow-tint);
+        }
+
+        /* Section 3: Playlists & On-Repeats */
+        .spotify-placeholder {
+            background: var(--soft-panel);
+            border: 1.5px dashed var(--border-pink);
+            border-radius: 16px;
+            padding: 28px 20px;
+            text-align: center;
+            margin-bottom: 22px;
+            font-size: 0.92rem;
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .track-card {
+            background: var(--soft-panel);
+            border: 1px solid var(--border-pink);
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--espresso-brown);
+            transition: transform 0.2s ease;
+        }
+
+        .track-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .cover-box {
+            aspect-ratio: 1 / 1;
+            border-radius: 10px;
+            background: var(--blush-pink);
+            border: 1px dashed var(--border-pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            margin-bottom: 8px;
+        }
+
+        /* Section 5: Hobbies & Affirmations Jar */
+        .hobby-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .hobby-pill {
+            background: var(--soft-panel);
+            border: 1px solid var(--border-pink);
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--espresso-brown);
+        }
+
+        .jar-card {
+            text-align: center;
+        }
+
+        .affirmation-note {
+            background: var(--stage-bg);
+            border: 1.5px dashed var(--border-pink);
+            border-radius: 14px;
+            padding: 22px 18px;
+            margin-bottom: 16px;
+            font-style: italic;
+            color: var(--espresso-brown);
+            min-height: 84px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .jar-btn {
+            background: var(--blush-pink);
+            color: var(--espresso-brown);
+            border: 1.5px solid var(--border-pink);
+            border-radius: 999px;
+            padding: 10px 22px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.2s ease;
+        }
+
+        .jar-btn:hover {
+            background: var(--rosy-pink);
             transform: translateY(-1px);
         }
 
         footer {
-            background-color: var(--blush-pink);
             text-align: center;
-            padding: 28px 20px;
-            color: var(--espresso-brown);
-            font-size: 0.88em;
-            border-top: 1px solid var(--rosy-pink);
+            padding: 24px 20px 36px;
+            border-top: 1px solid var(--border-pink);
+            font-size: 0.88rem;
+            color: var(--text-body);
         }
 
-        @media (max-width: 900px) {
-            .details-grid,
-            .music-layout,
-            .art-grid,
-            .hobbies-jar-grid {
+        @media (max-width: 820px) {
+            .two-col {
                 grid-template-columns: 1fr;
             }
-            .info-list,
-            .palette-swatches,
-            .posters-grid,
-            .bookshelf-grid,
-            .track-cards-grid {
+            .poster-trio,
+            .media-grid {
                 grid-template-columns: 1fr;
             }
-        }
-
-        @media (max-width: 768px) {
-            .world-title {
-                font-size: 4.8em;
-            }
-            .hobbies-list {
-                grid-template-columns: 1fr;
+            .carousel-stage {
+                padding: 46px 46px 46px;
             }
         }
     </style>
 </head>
 <body>
-    <div class="fireflies-layer" id="firefliesLayer" aria-hidden="true"></div>
 
     <header class="top-bar">
-        <div class="brand-group">
-            <a href="index.html" class="back-link">&larr; Back to Profile</a>
-            <a href="#top" class="brand-name">get to know me</a>
-        </div>
+        <a href="index.html#about" class="back-pill">← Back to Profile</a>
 
-        <div class="top-bar-right">
-            <nav class="nav-links" aria-label="More About Me Sections">
-                <a href="#details" class="is-active">Details</a>
+        <div class="top-nav-right">
+            <nav class="nav-links" aria-label="Page sections">
+                <a href="#details">Details</a>
                 <a href="#favorites">Favorites</a>
                 <a href="#music">Music</a>
-                <a href="#photo-art">Photo &amp; Art</a>
+                <a href="#gallery">Photo &amp; Art</a>
                 <a href="#hobbies">Hobbies</a>
             </nav>
-
-            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false">
-                <span id="themeIcon" aria-hidden="true">&#9790;</span>
-                <span id="themeLabel">Dark Mode</span>
-            </button>
+            <button type="button" class="theme-toggle" id="themeToggle">Dark Mode</button>
         </div>
     </header>
 
-    <section id="top" class="hero">
-        <p class="hero-eyebrow">A Little Peek Into</p>
-        <h1 class="world-title">My World</h1>
-        <p class="hero-subtitle">A quiet corner for my hobbies, music on repeat, and little side quests.</p>
+    <section class="hero-wrapper">
+        <div class="hero-card">
+            <div class="hero-ribbon">get to know me</div>
+            <p class="hero-kicker">A LITTLE PEEK INTO</p>
+            <h1 class="hero-title">My World</h1>
+            <p class="hero-subtitle">A quiet corner for my hobbies, music on repeat, and little side quests.</p>
+        </div>
     </section>
 
-    <!-- 1. Little Details About Me -->
-    <section id="details" class="section-band bg-cream">
-        <div class="container">
+    <main class="container">
+
+        <!-- Section 1: Little Details About Me -->
+        <section id="details">
             <h2 class="section-heading">Little Details About Me</h2>
-
-            <div class="details-grid">
-                <div class="surface-card mbti-card">
-                    <img src="infp-mbti.png" alt="Mediator INFP-T personality illustration" class="mbti-img">
-                    <h3 class="mbti-title">Mediator (INFP-T)</h3>
-                    <p class="mbti-desc">Mediators are poetic, kind, and altruistic people, always eager to help a good cause. They approach life with thoughtfulness and imagination, guided by their principled version of humanism.</p>
+            <div class="two-col">
+                <div class="card mbti-card">
+                    <img src="infp-mbti.png" alt="Mediator INFP-T illustration" class="mbti-avatar">
+                    <span class="mbti-badge">Mediator (INFP-T)</span>
                 </div>
 
-                <div class="details-right-col">
-                    <div class="surface-card">
-                        <h3 class="card-label">Hometown, Birth Year &amp; Zodiac</h3>
-                        <ul class="info-list">
-                            <li class="info-pill">
-                                <strong>Hometown</strong>
-                                <span>Hometown Placeholder</span>
-                            </li>
-                            <li class="info-pill">
-                                <strong>Birth Year</strong>
-                                <span>Year Placeholder</span>
-                            </li>
-                            <li class="info-pill">
-                                <strong>Zodiac</strong>
-                                <span>Zodiac Placeholder</span>
-                            </li>
-                        </ul>
+                <div class="card">
+                    <h3 class="card-title">Snapshot &amp; Favorite Color Palette</h3>
+                    <div class="facts-list">
+                        <div class="fact-item">
+                            <span class="fact-label">Hometown</span>
+                            <span>Hometown Placeholder</span>
+                        </div>
+                        <div class="fact-item">
+                            <span class="fact-label">Birth Year</span>
+                            <span>Birth Year Placeholder</span>
+                        </div>
+                        <div class="fact-item">
+                            <span class="fact-label">Zodiac</span>
+                            <span>Zodiac Placeholder</span>
+                        </div>
                     </div>
 
-                    <div class="surface-card">
-                        <h3 class="card-label">Favorite Color Palette</h3>
-                        <div class="palette-swatches">
-                            <div class="swatch-item">
-                                <span class="swatch-circle" style="background-color: #fef8ee;"></span>
-                                <div>
-                                    <p class="swatch-name">Color 1</p>
-                                    <p class="swatch-note">Warm Cream</p>
-                                </div>
-                            </div>
-                            <div class="swatch-item">
-                                <span class="swatch-circle" style="background-color: #ffe5f2;"></span>
-                                <div>
-                                    <p class="swatch-name">Color 2</p>
-                                    <p class="swatch-note">Soft Blush</p>
-                                </div>
-                            </div>
-                            <div class="swatch-item">
-                                <span class="swatch-circle" style="background-color: #3c2115;"></span>
-                                <div>
-                                    <p class="swatch-name">Color 3</p>
-                                    <p class="swatch-note">Deep Espresso</p>
-                                </div>
-                            </div>
+                    <div class="palette-row">
+                        <div class="swatch">
+                            <div class="swatch-circle" style="background: #ffe5f2;"></div>
+                            Color 1
+                        </div>
+                        <div class="swatch">
+                            <div class="swatch-circle" style="background: #fef8ee;"></div>
+                            Color 2
+                        </div>
+                        <div class="swatch">
+                            <div class="swatch-circle" style="background: #3c2115;"></div>
+                            Color 3
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- 2. My Favorites -->
-    <section id="favorites" class="section-band bg-pink">
-        <div class="container">
+        <!-- Section 2: My Favorites -->
+        <section id="favorites">
             <h2 class="section-heading">My Favorites</h2>
+            <div class="two-col" style="margin-bottom: 24px;">
+                <!-- A Few of My Favorite Things -->
+                <div class="card">
+                    <h3 class="card-title">A Few of My Favorite Things</h3>
+                    <div class="carousel-frame">
+                        <div class="carousel-inner-dashed">
+                            <div class="carousel-stage" data-carousel="fav-things">
+                                <span class="carousel-counter">1 / 3</span>
+                                <button type="button" class="carousel-arrow prev" aria-label="Previous favorite">‹</button>
 
-            <div class="favorites-stack">
-                <!-- Random order favorite things slideshow (image + caption) -->
-                <div class="surface-card">
-                    <div class="carousel-header">
-                        <h3 class="card-label" style="margin: 0;">A Few of My Favorite Things</h3>
-                        <div class="carousel-controls">
-                            <button type="button" class="ctrl-btn" id="favPrevBtn">&larr; Previous</button>
-                            <span class="ctrl-counter" id="favCounter">1 / 3</span>
-                            <button type="button" class="ctrl-btn" id="favNextBtn">Next &rarr;</button>
+                                <div class="carousel-slide active">
+                                    <div class="slide-media-box">Favorite Item 1 Image Placeholder</div>
+                                    <p class="slide-caption">Favorite Item 1 — add caption here.</p>
+                                </div>
+                                <div class="carousel-slide">
+                                    <div class="slide-media-box">Favorite Item 2 Image Placeholder</div>
+                                    <p class="slide-caption">Favorite Item 2 — add caption here.</p>
+                                </div>
+                                <div class="carousel-slide">
+                                    <div class="slide-media-box">Favorite Item 3 Image Placeholder</div>
+                                    <p class="slide-caption">Favorite Item 3 — add caption here.</p>
+                                </div>
+
+                                <button type="button" class="carousel-arrow next" aria-label="Next favorite">›</button>
+                                <div class="carousel-dots"></div>
+                            </div>
                         </div>
-                    </div>
-                    <div class="fav-single-stage">
-                        <div class="fav-single-frame" id="favMediaFrame">
-                            <span>Favorite Item Image Placeholder</span>
-                        </div>
-                        <p class="fav-caption" id="favCaption">Favorite Item 1 &mdash; add a short caption here.</p>
                     </div>
                 </div>
 
-                <!-- 3 movies/series per slide with next/back -->
-                <div class="surface-card">
-                    <div class="carousel-header">
-                        <h3 class="card-label" style="margin: 0;">Favorite Movies &amp; Series</h3>
-                        <div class="carousel-controls">
-                            <button type="button" class="ctrl-btn" id="watchBackBtn">&larr; Back</button>
-                            <span class="ctrl-counter" id="watchCounter">1 / 1</span>
-                            <button type="button" class="ctrl-btn" id="watchNextBtn">Next &rarr;</button>
-                        </div>
-                    </div>
-                    <div class="posters-grid" id="watchGrid"></div>
-                </div>
+                <!-- Favorite Movies & Series -->
+                <div class="card">
+                    <h3 class="card-title">Favorite Movies &amp; Series</h3>
+                    <div class="carousel-frame">
+                        <div class="carousel-inner-dashed">
+                            <div class="carousel-stage" data-carousel="fav-watch">
+                                <span class="carousel-counter">1 / 2</span>
+                                <button type="button" class="carousel-arrow prev" aria-label="Previous shows">‹</button>
 
-                <!-- Cozy Stacked Bookshelf -->
-                <div class="surface-card">
-                    <h3 class="card-label">Cozy Stacked Bookshelf</h3>
-                    <div class="bookshelf-grid">
-                        <div class="book-slot">Book Title Placeholder 01</div>
-                        <div class="book-slot">Book Title Placeholder 02</div>
-                        <div class="book-slot">Book Title Placeholder 03</div>
+                                <div class="carousel-slide active">
+                                    <div class="poster-trio">
+                                        <div class="poster-slot"><strong>Title 1</strong><span>Poster Placeholder</span></div>
+                                        <div class="poster-slot"><strong>Title 2</strong><span>Poster Placeholder</span></div>
+                                        <div class="poster-slot"><strong>Title 3</strong><span>Poster Placeholder</span></div>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide">
+                                    <div class="poster-trio">
+                                        <div class="poster-slot"><strong>Title 4</strong><span>Poster Placeholder</span></div>
+                                        <div class="poster-slot"><strong>Title 5</strong><span>Poster Placeholder</span></div>
+                                        <div class="poster-slot"><strong>Title 6</strong><span>Poster Placeholder</span></div>
+                                    </div>
+                                </div>
+
+                                <button type="button" class="carousel-arrow next" aria-label="Next shows">›</button>
+                                <div class="carousel-dots"></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- 3. My Playlists & On-Repeats -->
-    <section id="music" class="section-band bg-cream">
-        <div class="container">
+            <!-- Cozy Stacked Bookshelf (Stacked Horizontal Books) -->
+            <div class="card">
+                <h3 class="card-title">Cozy Stacked Bookshelf</h3>
+                <div class="bookshelf-stack-wrapper">
+                    <div class="book-stack">
+                        <div class="stacked-book">
+                            <span class="book-spine-title">Book Title Placeholder 01</span>
+                            <span class="book-spine-author">Author 01</span>
+                        </div>
+                        <div class="stacked-book">
+                            <span class="book-spine-title">Book Title Placeholder 02</span>
+                            <span class="book-spine-author">Author 02</span>
+                        </div>
+                        <div class="stacked-book">
+                            <span class="book-spine-title">Book Title Placeholder 03</span>
+                            <span class="book-spine-author">Author 03</span>
+                        </div>
+                    </div>
+                    <div class="shelf-plank" aria-hidden="true"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: My Playlists & On-Repeats -->
+        <section id="music">
             <h2 class="section-heading">My Playlists &amp; On-Repeats</h2>
-
-            <div class="music-layout">
-                <div class="surface-card">
-                    <h3 class="card-label">Playable Spotify</h3>
-                    <div class="spotify-box">
-                        <p style="margin: 0 0 6px 0; font-weight: 600; color: var(--espresso-brown);">Spotify Embed Placeholder</p>
-                        <p style="margin: 0; font-size: 0.84em;">Paste your Spotify playlist or track <code>&lt;iframe&gt;</code> embed here.</p>
-                    </div>
+            <div class="card">
+                <div class="spotify-placeholder">
+                    <strong>Playable Spotify Embed Placeholder</strong><br>
+                    Paste your Spotify playlist or track <code>&lt;iframe&gt;</code> embed right here.
                 </div>
 
-                <div class="surface-card">
-                    <div class="music-sub-block">
-                        <h3 class="music-sub-title">Top Songs</h3>
-                        <div class="track-cards-grid">
-                            <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="spotify-media-card">
-                                <div class="spotify-cover">Cover 01</div>
-                                <span class="spotify-track-title">Top Song 01</span>
-                                <span class="spotify-track-sub">Artist Placeholder</span>
+                <div class="two-col">
+                    <div>
+                        <h3 class="card-title">Top Songs</h3>
+                        <div class="media-grid">
+                            <a href="#" class="track-card">
+                                <div class="cover-box">Song Cover 1</div>
+                                <strong>Song Title 1</strong>
                             </a>
-                            <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="spotify-media-card">
-                                <div class="spotify-cover">Cover 02</div>
-                                <span class="spotify-track-title">Top Song 02</span>
-                                <span class="spotify-track-sub">Artist Placeholder</span>
+                            <a href="#" class="track-card">
+                                <div class="cover-box">Song Cover 2</div>
+                                <strong>Song Title 2</strong>
                             </a>
-                            <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="spotify-media-card">
-                                <div class="spotify-cover">Cover 03</div>
-                                <span class="spotify-track-title">Top Song 03</span>
-                                <span class="spotify-track-sub">Artist Placeholder</span>
+                            <a href="#" class="track-card">
+                                <div class="cover-box">Song Cover 3</div>
+                                <strong>Song Title 3</strong>
                             </a>
                         </div>
                     </div>
 
-                    <div class="music-sub-block">
-                        <h3 class="music-sub-title">Top Albums</h3>
-                        <div class="track-cards-grid">
-                            <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="spotify-media-card">
-                                <div class="spotify-cover">Album 01</div>
-                                <span class="spotify-track-title">Top Album 01</span>
-                                <span class="spotify-track-sub">Artist Placeholder</span>
+                    <div>
+                        <h3 class="card-title">Top Albums</h3>
+                        <div class="media-grid">
+                            <a href="#" class="track-card">
+                                <div class="cover-box">Album Cover 1</div>
+                                <strong>Album Title 1</strong>
                             </a>
-                            <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="spotify-media-card">
-                                <div class="spotify-cover">Album 02</div>
-                                <span class="spotify-track-title">Top Album 02</span>
-                                <span class="spotify-track-sub">Artist Placeholder</span>
+                            <a href="#" class="track-card">
+                                <div class="cover-box">Album Cover 2</div>
+                                <strong>Album Title 2</strong>
                             </a>
-                            <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="spotify-media-card">
-                                <div class="spotify-cover">Album 03</div>
-                                <span class="spotify-track-title">Top Album 03</span>
-                                <span class="spotify-track-sub">Artist Placeholder</span>
+                            <a href="#" class="track-card">
+                                <div class="cover-box">Album Cover 3</div>
+                                <strong>Album Title 3</strong>
                             </a>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- 4. My Photography & Art -->
-    <section id="photo-art" class="section-band bg-pink">
-        <div class="container">
+        <!-- Section 4: My Photography & Art -->
+        <section id="gallery">
             <h2 class="section-heading">My Photography &amp; Art</h2>
+            <div class="two-col">
+                <!-- Some of My Favorite Shots -->
+                <div class="card">
+                    <h3 class="card-title">Some of My Favorite Shots</h3>
+                    <div class="carousel-frame">
+                        <div class="carousel-inner-dashed">
+                            <div class="carousel-stage" data-carousel="fav-shots">
+                                <span class="carousel-counter">1 / 3</span>
+                                <button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button>
 
-            <div class="art-grid">
-                <div class="surface-card">
-                    <h3 class="card-label">Some of My Favorite Shots</h3>
-                    <div class="art-stage" id="photoStage">Photo Placeholder 1</div>
-                    <p class="art-caption" id="photoCaption">Candid shot or sky view caption placeholder 1.</p>
-                    <div class="carousel-controls">
-                        <button type="button" class="ctrl-btn" id="photoBackBtn">&larr; Back</button>
-                        <button type="button" class="ctrl-btn" id="photoNextBtn">Next &rarr;</button>
+                                <div class="carousel-slide active">
+                                    <div class="slide-media-box">Photo Placeholder 1</div>
+                                    <p class="slide-caption">Candid shot or sky view caption placeholder 1.</p>
+                                </div>
+                                <div class="carousel-slide">
+                                    <div class="slide-media-box">Photo Placeholder 2</div>
+                                    <p class="slide-caption">Candid shot or sky view caption placeholder 2.</p>
+                                </div>
+                                <div class="carousel-slide">
+                                    <div class="slide-media-box">Photo Placeholder 3</div>
+                                    <p class="slide-caption">Candid shot or sky view caption placeholder 3.</p>
+                                </div>
+
+                                <button type="button" class="carousel-arrow next" aria-label="Next photo">›</button>
+                                <div class="carousel-dots"></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="surface-card">
-                    <h3 class="card-label">Some of My Art Works</h3>
-                    <div class="art-stage" id="artStage">Artwork Placeholder 1</div>
-                    <p class="art-caption" id="artCaption">Sketch, doodle, or art piece caption placeholder 1.</p>
-                    <div class="carousel-controls">
-                        <button type="button" class="ctrl-btn" id="artBackBtn">&larr; Back</button>
-                        <button type="button" class="ctrl-btn" id="artNextBtn">Next &rarr;</button>
+                <!-- Some of My Art Works -->
+                <div class="card">
+                    <h3 class="card-title">Some of My Art Works</h3>
+                    <div class="carousel-frame">
+                        <div class="carousel-inner-dashed">
+                            <div class="carousel-stage" data-carousel="fav-art">
+                                <span class="carousel-counter">1 / 3</span>
+                                <button type="button" class="carousel-arrow prev" aria-label="Previous artwork">‹</button>
+
+                                <div class="carousel-slide active">
+                                    <div class="slide-media-box">Artwork Placeholder 1</div>
+                                    <p class="slide-caption">Artwork title &amp; medium placeholder 1.</p>
+                                </div>
+                                <div class="carousel-slide">
+                                    <div class="slide-media-box">Artwork Placeholder 2</div>
+                                    <p class="slide-caption">Artwork title &amp; medium placeholder 2.</p>
+                                </div>
+                                <div class="carousel-slide">
+                                    <div class="slide-media-box">Artwork Placeholder 3</div>
+                                    <p class="slide-caption">Artwork title &amp; medium placeholder 3.</p>
+                                </div>
+
+                                <button type="button" class="carousel-arrow next" aria-label="Next artwork">›</button>
+                                <div class="carousel-dots"></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- 5. Hobbies & Affirmations Jar -->
-    <section id="hobbies" class="section-band bg-cream">
-        <div class="container">
-            <h2 class="section-heading">Hobbies &amp; Affirmations Jar</h2>
-
-            <div class="hobbies-jar-grid">
-                <div class="surface-card">
-                    <h3 class="card-label">Hobbies &amp; Little Side Quests</h3>
-                    <div class="hobbies-list">
-                        <div class="hobby-box">Hobby Placeholder 1</div>
-                        <div class="hobby-box">Hobby Placeholder 2</div>
-                        <div class="hobby-box">Hobby Placeholder 3</div>
-                        <div class="hobby-box">Hobby Placeholder 4</div>
+        <!-- Section 5: Hobbies & Affirmations Jar -->
+        <section id="hobbies">
+            <h2 class="section-heading">Hobbies &amp; Little Side Quests</h2>
+            <div class="two-col">
+                <div class="card">
+                    <h3 class="card-title">Things I Love Doing</h3>
+                    <div class="hobby-pills">
+                        <span class="hobby-pill">Hobby Placeholder 1</span>
+                        <span class="hobby-pill">Hobby Placeholder 2</span>
+                        <span class="hobby-pill">Hobby Placeholder 3</span>
+                        <span class="hobby-pill">Hobby Placeholder 4</span>
                     </div>
                 </div>
 
-                <div class="surface-card">
-                    <h3 class="card-label">Affirmations Jar</h3>
-                    <p style="margin: 0; font-size: 0.86em;">Tap the jar button to pull a gentle note.</p>
-                    <div class="jar-quote-box" id="affirmationText">
-                        Placeholder affirmation #1 &mdash; take a deep breath and go at your own pace.
+                <div class="card jar-card">
+                    <h3 class="card-title">Affirmations Jar</h3>
+                    <div class="affirmation-note" id="affirmationText">
+                        "Take things one gentle step at a time—you are growing even on quiet days."
                     </div>
-                    <button type="button" class="btn-primary" id="pullNoteBtn">Pull Another Note</button>
+                    <button type="button" class="jar-btn" id="pullNoteBtn">Pull Another Note</button>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+    </main>
 
     <footer>
-        &copy; 2026 Ann Nicole M. Diamante.
+        &copy; 2026 Ann Nicole M. Diamante · My World
     </footer>
 
     <script>
-        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        // Synced Dark Mode Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        if (localStorage.getItem('portfolioTheme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeToggle.textContent = 'Light Mode';
+        }
 
-        // Fireflies in dark mode
-        (function initFireflies() {
-            const layer = document.getElementById('firefliesLayer');
-            if (!layer || prefersReducedMotion) return;
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('portfolioTheme', isDark ? 'dark' : 'light');
+            themeToggle.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+        });
 
-            const specs = [
-                { left: '10%', top: '20%', size: 6, dur: '15s', delay: '0s', dx: '20px', dy: '-24px', op: 0.6 },
-                { left: '84%', top: '28%', size: 5, dur: '17s', delay: '-3s', dx: '-18px', dy: '-22px', op: 0.55 },
-                { left: '24%', top: '72%', size: 6, dur: '16s', delay: '-5s', dx: '18px', dy: '-25px', op: 0.55 },
-                { left: '76%', top: '78%', size: 5, dur: '18s', delay: '-7s', dx: '-20px', dy: '-20px', op: 0.5 }
-            ];
+        // Unified Carousel Controller (Image 1 Style)
+        document.querySelectorAll('.carousel-stage').forEach((stage) => {
+            const slides = Array.from(stage.querySelectorAll('.carousel-slide'));
+            const counter = stage.querySelector('.carousel-counter');
+            const dotsWrap = stage.querySelector('.carousel-dots');
+            const prevBtn = stage.querySelector('.carousel-arrow.prev');
+            const nextBtn = stage.querySelector('.carousel-arrow.next');
+            let current = 0;
 
-            specs.forEach((s) => {
-                const dot = document.createElement('span');
-                dot.className = 'firefly';
-                dot.style.left = s.left;
-                dot.style.top = s.top;
-                dot.style.width = `${s.size}px`;
-                dot.style.height = `${s.size}px`;
-                dot.style.setProperty('--drift-duration', s.dur);
-                dot.style.setProperty('--drift-delay', s.delay);
-                dot.style.setProperty('--drift-x', s.dx);
-                dot.style.setProperty('--drift-y', s.dy);
-                dot.style.setProperty('--peak-opacity', String(s.op));
-                dot.addEventListener('pointerdown', (e) => {
-                    e.stopPropagation();
-                    dot.classList.remove('is-touched');
-                    void dot.offsetWidth;
-                    dot.classList.add('is-touched');
-                    setTimeout(() => dot.classList.remove('is-touched'), 780);
-                });
-                layer.appendChild(dot);
+            slides.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'carousel-dot' + (idx === 0 ? ' active' : '');
+                dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
+                dot.addEventListener('click', () => showSlide(idx));
+                dotsWrap.appendChild(dot);
             });
-        })();
 
-        // Theme toggle (shared localStorage key with index.html)
-        (function initThemeToggle() {
-            const toggleBtn = document.getElementById('themeToggle');
-            const themeIcon = document.getElementById('themeIcon');
-            const themeLabel = document.getElementById('themeLabel');
-            if (!toggleBtn) return;
+            const dots = Array.from(dotsWrap.querySelectorAll('.carousel-dot'));
 
-            function applyTheme(isDark) {
-                document.documentElement.classList.toggle('dark-mode', isDark);
-                toggleBtn.setAttribute('aria-pressed', String(isDark));
-                if (themeIcon) themeIcon.innerHTML = isDark ? '&#9728;' : '&#9790;';
-                if (themeLabel) themeLabel.textContent = isDark ? 'Light Mode' : 'Dark Mode';
-                try {
-                    localStorage.setItem('nicolePortfolioTheme', isDark ? 'dark' : 'light');
-                } catch (e) {}
+            function showSlide(index) {
+                current = (index + slides.length) % slides.length;
+                slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
+                dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
+                counter.textContent = `${current + 1} / ${slides.length}`;
             }
 
-            let savedDark = false;
-            try {
-                savedDark = localStorage.getItem('nicolePortfolioTheme') === 'dark';
-            } catch (e) {}
-            applyTheme(savedDark);
-
-            toggleBtn.addEventListener('click', () => {
-                applyTheme(!document.documentElement.classList.contains('dark-mode'));
-            });
-        })();
-
-        // Favorite things slideshow (randomized initial order + Next/Previous)
-        (function initFavSlideshow() {
-            const items = [
-                { src: '', label: 'Favorite Item 1', caption: 'Favorite Item 1 — add caption here.' },
-                { src: '', label: 'Favorite Item 2', caption: 'Favorite Item 2 — add caption here.' },
-                { src: '', label: 'Favorite Item 3', caption: 'Favorite Item 3 — add caption here.' }
-            ];
-
-            for (let i = items.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [items[i], items[j]] = [items[j], items[i]];
-            }
-
-            let idx = 0;
-            const frame = document.getElementById('favMediaFrame');
-            const caption = document.getElementById('favCaption');
-            const counter = document.getElementById('favCounter');
-            const prevBtn = document.getElementById('favPrevBtn');
-            const nextBtn = document.getElementById('favNextBtn');
-
-            function render() {
-                const cur = items[idx];
-                if (cur.src) {
-                    frame.innerHTML = `<img src="${cur.src}" alt="${cur.label}">`;
-                } else {
-                    frame.innerHTML = `<span>${cur.label} Image Placeholder</span>`;
-                }
-                caption.textContent = cur.caption;
-                counter.textContent = `${idx + 1} / ${items.length}`;
-            }
-
-            prevBtn.addEventListener('click', () => {
-                idx = (idx - 1 + items.length) % items.length;
-                render();
-            });
-            nextBtn.addEventListener('click', () => {
-                idx = (idx + 1) % items.length;
-                render();
-            });
-            render();
-        })();
-
-        // Movies & Series carousel (3 posters per slide)
-        (function initWatchCarousel() {
-            const posters = [
-                { title: 'Title Placeholder 01', src: '' },
-                { title: 'Title Placeholder 02', src: '' },
-                { title: 'Title Placeholder 03', src: '' },
-                { title: 'Title Placeholder 04', src: '' },
-                { title: 'Title Placeholder 05', src: '' },
-                { title: 'Title Placeholder 06', src: '' }
-            ];
-
-            const perPage = 3;
-            const totalPages = Math.ceil(posters.length / perPage);
-            let page = 0;
-
-            const grid = document.getElementById('watchGrid');
-            const counter = document.getElementById('watchCounter');
-            const backBtn = document.getElementById('watchBackBtn');
-            const nextBtn = document.getElementById('watchNextBtn');
-
-            function render() {
-                const start = page * perPage;
-                const slice = posters.slice(start, start + perPage);
-                grid.innerHTML = slice.map((item) => `
-                    <div class="poster-card">
-                        <div class="poster-frame">
-                            ${item.src ? `<img src="${item.src}" alt="${item.title} poster">` : `<span>Poster Placeholder</span>`}
-                        </div>
-                        <p class="poster-title">${item.title}</p>
-                    </div>
-                `).join('');
-                counter.textContent = `${page + 1} / ${totalPages}`;
-            }
-
-            backBtn.addEventListener('click', () => {
-                page = (page - 1 + totalPages) % totalPages;
-                render();
-            });
-            nextBtn.addEventListener('click', () => {
-                page = (page + 1) % totalPages;
-                render();
-            });
-            render();
-        })();
-
-        // Photography & Art showcases with Back / Next
-        (function initPhotoArtShowcases() {
-            const shots = [
-                { label: 'Favorite Shot Placeholder 1', caption: 'Favorite shot caption placeholder 1.' },
-                { label: 'Favorite Shot Placeholder 2', caption: 'Favorite shot caption placeholder 2.' }
-            ];
-            const artworks = [
-                { label: 'Art Work Placeholder 1', caption: 'Art work caption placeholder 1.' },
-                { label: 'Art Work Placeholder 2', caption: 'Art work caption placeholder 2.' }
-            ];
-
-            let pIdx = 0;
-            const pStage = document.getElementById('photoStage');
-            const pCap = document.getElementById('photoCaption');
-            function renderPhoto() {
-                pStage.textContent = shots[pIdx].label;
-                pCap.textContent = shots[pIdx].caption;
-            }
-            document.getElementById('photoBackBtn').addEventListener('click', () => {
-                pIdx = (pIdx - 1 + shots.length) % shots.length;
-                renderPhoto();
-            });
-            document.getElementById('photoNextBtn').addEventListener('click', () => {
-                pIdx = (pIdx + 1) % shots.length;
-                renderPhoto();
-            });
-
-            let aIdx = 0;
-            const aStage = document.getElementById('artStage');
-            const aCap = document.getElementById('artCaption');
-            function renderArt() {
-                aStage.textContent = artworks[aIdx].label;
-                aCap.textContent = artworks[aIdx].caption;
-            }
-            document.getElementById('artBackBtn').addEventListener('click', () => {
-                aIdx = (aIdx - 1 + artworks.length) % artworks.length;
-                renderArt();
-            });
-            document.getElementById('artNextBtn').addEventListener('click', () => {
-                aIdx = (aIdx + 1) % artworks.length;
-                renderArt();
-            });
-        })();
+            prevBtn.addEventListener('click', () => showSlide(current - 1));
+            nextBtn.addEventListener('click', () => showSlide(current + 1));
+            showSlide(0);
+        });
 
         // Affirmations Jar
-        (function initAffirmationsJar() {
-            const notes = [
-                'Placeholder affirmation #1 — take a deep breath and go at your own pace.',
-                'Placeholder affirmation #2 — small steps still count as progress.',
-                'Placeholder affirmation #3 — give yourself grace while learning new things.'
-            ];
-            let index = 0;
-            const textEl = document.getElementById('affirmationText');
-            document.getElementById('pullNoteBtn').addEventListener('click', () => {
-                index = (index + 1) % notes.length;
-                textEl.textContent = notes[index];
-            });
-        })();
+        const notes = [
+            '"Take things one gentle step at a time—you are growing even on quiet days."',
+            '"Your creativity does not need to rush to be meaningful."',
+            '"Small progress is still real progress."',
+            '"Make room for the little things that make you smile today."'
+        ];
+        let noteIndex = 0;
+        const affirmationText = document.getElementById('affirmationText');
+        const pullNoteBtn = document.getElementById('pullNoteBtn');
+
+        pullNoteBtn.addEventListener('click', () => {
+            noteIndex = (noteIndex + 1) % notes.length;
+            affirmationText.textContent = notes[noteIndex];
+        });
     </script>
 </body>
 </html>
