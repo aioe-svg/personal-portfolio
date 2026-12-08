@@ -75,14 +75,24 @@
             overflow: hidden;
         }
 
+        html:not(.dark-mode) .fireflies-layer {
+            display: none;
+        }
+
         .firefly {
             position: absolute;
             border-radius: 50%;
             background: radial-gradient(circle, var(--firefly-color) 0%, var(--firefly-glow) 45%, rgba(255, 224, 150, 0) 75%);
             box-shadow: 0 0 10px var(--firefly-glow), 0 0 18px rgba(255, 205, 230, 0.35);
             opacity: 0;
+            pointer-events: auto;
+            cursor: pointer;
             will-change: transform, opacity;
             animation: fireflyDrift var(--drift-duration, 14s) ease-in-out var(--drift-delay, 0s) infinite;
+        }
+
+        .firefly.is-touched {
+            animation: fireflyPulse 0.75s ease-out forwards;
         }
 
         @keyframes fireflyDrift {
@@ -103,6 +113,24 @@
             100% {
                 opacity: 0;
                 transform: translate3d(calc(var(--drift-x, 18px) * -0.45), var(--drift-y, -24px), 0) scale(0.8);
+            }
+        }
+
+        @keyframes fireflyPulse {
+            0% {
+                opacity: 0.95;
+                transform: scale(1);
+                box-shadow: 0 0 14px var(--firefly-glow), 0 0 24px rgba(255, 224, 150, 0.75);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.75);
+                box-shadow: 0 0 20px var(--firefly-glow), 0 0 36px rgba(255, 205, 230, 0.85);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.85);
+                box-shadow: 0 0 8px var(--firefly-glow);
             }
         }
 
@@ -348,6 +376,14 @@
                 5px 7px 0 0 var(--rosy-pink);
         }
 
+        .page-footer-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
         .page-number {
             display: block;
             font-size: 0.75em;
@@ -355,15 +391,16 @@
             letter-spacing: 1px;
             color: var(--espresso-brown);
             opacity: 0.45;
-            margin-top: 20px;
         }
 
         .book-page-left .page-number {
             text-align: left;
+            margin-top: 20px;
         }
 
         .book-page-right .page-number {
             text-align: right;
+            margin-left: auto;
         }
 
         .book-page h2 {
@@ -406,7 +443,7 @@
             width: 100%;
             height: 100%;
             pointer-events: none;
-            z-index: 2;
+            z-index: 1;
         }
 
         .lace-ribbon-bow {
@@ -414,7 +451,7 @@
             top: -8px;
             left: 50%;
             transform: translateX(-50%) rotate(-3deg);
-            z-index: 4;
+            z-index: 3;
             pointer-events: none;
             filter: drop-shadow(0 2px 3px rgba(60, 33, 21, 0.14));
             transition: transform 0.25s ease;
@@ -424,35 +461,25 @@
             transform: translateX(-50%) rotate(1deg) translateY(-1px);
         }
 
-        .profile-photo-placeholder {
+        .profile-photo-clip {
             position: relative;
-            z-index: 1;
+            z-index: 2;
             width: 100%;
             height: 100%;
             border-radius: 9px;
-            background: linear-gradient(165deg, var(--blush-pink) 0%, var(--bg-cream) 100%);
             border: 1px solid var(--rosy-pink);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 6px;
-            box-sizing: border-box;
-            color: var(--espresso-brown);
+            overflow: hidden;
+            background-color: var(--bg-cream);
         }
 
-        .profile-photo-placeholder span {
-            font-size: 0.72em;
-            font-weight: 600;
-            line-height: 1.3;
-        }
-
-        .profile-photo-placeholder small {
-            font-size: 0.62em;
-            opacity: 0.72;
-            margin-top: 3px;
-            line-height: 1.25;
+        .profile-photo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transform: scale(2.25);
+            transform-origin: 24% 48%;
+            display: block;
         }
 
         .profile-name-block {
@@ -485,10 +512,6 @@
         .about-text p {
             margin-top: 0;
             margin-bottom: 14px;
-        }
-
-        .more-about-cta {
-            margin-top: 16px;
         }
 
         .more-about-link {
@@ -1591,7 +1614,7 @@
     <div class="fireflies-layer" id="firefliesLayer" aria-hidden="true"></div>
 
     <header class="top-bar">
-        <a href="#" class="brand-name">Ann Nicole M. Diamante</a>
+        <a href="#about" class="brand-name">Ann Nicole M. Diamante</a>
         <div class="top-bar-right">
             <nav class="nav-links" aria-label="Primary Navigation">
                 <a href="#about">About &amp; Skills</a>
@@ -1624,7 +1647,7 @@
                         <div class="about-profile-row">
                             <div class="lace-photo-frame">
                                 <svg class="lace-trim-svg" viewBox="0 0 130 150" fill="none" aria-hidden="true">
-                                    <path d="M18 6 C22 2, 28 2, 32 6 C36 2, 42 2, 46 6 C50 2, 56 2, 60 6 C64 2, 70 2, 74 6 C78 2, 84 2, 88 6 C92 2, 98 2, 102 6 C106 2, 112 2, 116 6 C122 6, 124 10, 124 16 C128 20, 128 26, 124 30 C128 34, 128 40, 124 44 C128 48, 128 54, 124 58 C128 62, 128 68, 124 72 C128 76, 128 82, 124 86 C128 90, 128 96, 124 100 C128 104, 128 110, 124 114 C128 118, 128 124, 124 128 C124 138, 122 144, 114 144 C110 148, 104 148, 100 144 C96 148, 90 148, 86 144 C82 148, 76 148, 72 144 C68 148, 62 148, 58 144 C54 148, 48 148, 44 144 C40 148, 34 148, 30 144 C26 148, 20 148, 16 144 C8 144, 6 138, 6 128 C2 124, 2 118, 6 114 C2 110, 2 104, 6 100 C2 96, 2 90, 6 86 C2 82, 2 76, 6 72 C2 68, 2 62, 6 58 C2 54, 2 48, 6 44 C2 40, 2 34, 6 30 C2 26, 2 20, 6 16 C6 10, 10 6, 18 6 Z" fill="var(--surface-white)" fill-opacity="0.9" stroke="var(--rosy-pink)" stroke-width="1.2"/>
+                                    <path d="M18 6 C22 2, 28 2, 32 6 C36 2, 42 2, 46 6 C50 2, 56 2, 60 6 C64 2, 70 2, 74 6 C78 2, 84 2, 88 6 C92 2, 98 2, 102 6 C106 2, 112 2, 116 6 C122 6, 124 10, 124 16 C128 20, 128 26, 124 30 C128 34, 128 40, 124 44 C128 48, 128 54, 124 58 C128 62, 128 68, 124 72 C128 76, 128 82, 124 86 C128 90, 128 96, 124 100 C128 104, 128 110, 124 114 C128 118, 128 124, 124 128 C124 138, 122 144, 114 144 C110 148, 104 148, 100 144 C96 148, 90 148, 86 144 C82 148, 76 148, 72 144 C68 148, 62 148, 58 144 C54 148, 48 148, 44 144 C40 148, 34 148, 30 144 C26 148, 20 148, 16 144 C8 144, 6 138, 6 128 C2 124, 2 118, 6 114 C2 110, 2 104, 6 100 C2 96, 2 90, 6 86 C2 82, 2 76, 6 72 C2 68, 2 62, 6 58 C2 54, 2 48, 6 44 C2 40, 2 34, 6 30 C2 26, 2 20, 6 16 C6 10, 10 6, 18 6 Z" stroke="var(--rosy-pink)" stroke-width="1.2"/>
                                     <circle cx="25" cy="9" r="1.1" fill="var(--rosy-pink)"/>
                                     <circle cx="39" cy="9" r="1.1" fill="var(--rosy-pink)"/>
                                     <circle cx="53" cy="9" r="1.1" fill="var(--rosy-pink)"/>
@@ -1672,9 +1695,8 @@
                                         <rect x="25.2" y="11.2" width="5.6" height="6.8" rx="2.4" fill="#f3bad5" stroke="#9e6d84" stroke-width="0.9"/>
                                     </svg>
                                 </span>
-                                <div class="profile-photo-placeholder">
-                                    <span>Photo Soon</span>
-                                    <small>Add photo</small>
+                                <div class="profile-photo-clip">
+                                    <img src="nicole-photo.jpg" alt="Ann Nicole M. Diamante" class="profile-photo-img">
                                 </div>
                             </div>
 
@@ -1687,10 +1709,6 @@
                         <div class="about-text">
                             <p>I am an IT student currently exploring the basics of web development and user interface design. I am still a beginner when it comes to coding, but I am learning the foundations of HTML and CSS by building small projects like this portfolio.</p>
                             <p>Outside of programming, I really enjoy visual art, graphic design, and making presentation decks. I love working with soft pastel aesthetics. My main goal right now is to step out of my comfort zone, improve my technical skills, and learn how to bring my design ideas to life.</p>
-                        </div>
-
-                        <div class="more-about-cta">
-                            <a href="more-about-me.html" class="more-about-link">More About Me &rarr;</a>
                         </div>
 
                         <div class="highlight-strip">
@@ -1749,7 +1767,10 @@
                             </div>
                         </div>
                     </div>
-                    <span class="page-number">02</span>
+                    <div class="page-footer-row">
+                        <a href="more-about-me.html" class="more-about-link">More About Me &rarr;</a>
+                        <span class="page-number">02</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1765,7 +1786,7 @@
                     </div>
                     <div class="project-details">
                         <h3>Aklatan: Pylon IskoReads</h3>
-                        <p>A group project built as a finals requirement for HCI: a mobile and web library app prototype for PUP NALLRC that eliminates long kiosk queues through one-time profile setup, instant QR code check-in, and real-time seat capacity tracking.</p>
+                        <p>A mobile and web library app prototype for PUP NALLRC that eliminates long kiosk queues through one-time profile setup, instant QR code check-in, and real-time seat capacity tracking.</p>
                         <div class="tags">
                             <span class="tag">HCI Group Project</span>
                             <span class="tag">UI/UX Design</span>
@@ -1947,7 +1968,7 @@
     <script>
         const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // Subtle floating fireflies across the portfolio
+        // Subtle interactive fireflies in dark mode
         (function initFireflies() {
             const layer = document.getElementById('firefliesLayer');
             if (!layer || prefersReducedMotion) return;
@@ -1975,6 +1996,17 @@
                 dot.style.setProperty('--drift-x', s.dx);
                 dot.style.setProperty('--drift-y', s.dy);
                 dot.style.setProperty('--peak-opacity', String(s.op));
+
+                dot.addEventListener('pointerdown', (e) => {
+                    e.stopPropagation();
+                    dot.classList.remove('is-touched');
+                    void dot.offsetWidth;
+                    dot.classList.add('is-touched');
+                    setTimeout(() => {
+                        dot.classList.remove('is-touched');
+                    }, 780);
+                });
+
                 layer.appendChild(dot);
             });
         })();
