@@ -139,12 +139,12 @@
             background-color: var(--topbar-bg);
             backdrop-filter: blur(8px);
             border-bottom: 1px solid var(--rosy-pink);
-            padding: 12px 24px;
+            padding: 12px 28px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 16px;
             position: sticky;
             top: 0;
             z-index: 100;
@@ -154,8 +154,8 @@
         .top-bar-left {
             display: flex;
             align-items: center;
-            gap: 12px;
             flex-wrap: wrap;
+            gap: 12px;
         }
 
         .back-link {
@@ -166,10 +166,10 @@
             color: var(--espresso-brown);
             background-color: var(--surface-white);
             border: 1.5px solid var(--rosy-pink);
-            padding: 6px 14px;
-            border-radius: 20px;
+            padding: 6px 15px;
+            border-radius: 999px;
             font-size: 0.82em;
-            font-weight: 600;
+            font-weight: 500;
             white-space: nowrap;
             transition: transform 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
         }
@@ -180,51 +180,60 @@
             transform: translateX(-2px);
         }
 
-        .brand-name {
-            font-weight: 600;
-            color: var(--espresso-brown);
-            font-size: 0.82em;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            white-space: nowrap;
-        }
-
         .header-section-nav {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 6px;
             flex-wrap: wrap;
+            gap: 4px;
+            padding: 4px 6px;
+            background-color: var(--surface-white);
+            border: 1.5px solid var(--rosy-pink);
+            border-radius: 999px;
+            box-shadow: 0 3px 12px var(--card-shadow);
+            transition: background-color 0.35s ease, border-color 0.35s ease;
         }
 
         .header-nav-link {
+            position: relative;
             text-decoration: none;
-            color: var(--espresso-brown);
+            color: var(--text-body);
             font-size: 0.78em;
             font-weight: 500;
-            padding: 5px 11px;
-            border-radius: 16px;
-            border: 1px solid transparent;
+            padding: 5px 12px;
+            border-radius: 999px;
             white-space: nowrap;
-            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+            transition: color 0.2s ease, background-color 0.2s ease;
         }
 
         .header-nav-link:hover,
         .header-nav-link:focus-visible {
+            color: var(--espresso-brown);
             background-color: var(--blush-pink);
-            border-color: var(--rosy-pink);
             outline: none;
         }
 
         .header-nav-link.is-active {
-            background-color: var(--ribbon-bg);
-            border-color: var(--ribbon-border);
+            color: var(--espresso-brown);
             font-weight: 600;
+            background-color: var(--blush-pink);
+        }
+
+        .header-nav-link.is-active::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 2px;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 2px;
+            border-radius: 2px;
+            background-color: var(--espresso-brown);
         }
 
         .top-bar-right {
             display: flex;
             align-items: center;
-            gap: 10px;
+            margin-left: auto;
         }
 
         .theme-toggle {
@@ -234,11 +243,11 @@
             background-color: var(--surface-white);
             color: var(--espresso-brown);
             border: 1.5px solid var(--rosy-pink);
-            border-radius: 20px;
-            padding: 5px 13px;
+            border-radius: 999px;
+            padding: 6px 14px;
             font-family: 'Poppins', sans-serif;
             font-size: 0.78em;
-            font-weight: 600;
+            font-weight: 500;
             cursor: pointer;
             white-space: nowrap;
             transition: transform 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
@@ -744,9 +753,6 @@
             .top-bar {
                 padding: 12px 18px;
             }
-            .brand-name {
-                display: none;
-            }
         }
 
         @media (max-width: 860px) {
@@ -801,7 +807,6 @@
     <header class="top-bar">
         <div class="top-bar-left">
             <a href="index.html#about" class="back-link">&larr; Back to Portfolio</a>
-            <span class="brand-name">Ann Nicole M. Diamante</span>
             <nav class="header-section-nav" aria-label="Page sections">
                 <a href="#section-details" class="header-nav-link is-active" aria-current="true">Details</a>
                 <a href="#section-favorites" class="header-nav-link">Favorites</a>
