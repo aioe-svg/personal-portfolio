@@ -71,7 +71,6 @@
             overflow: hidden;
         }
 
-        /* Floating fireflies shown only in dark mode */
         .firefly-layer {
             position: fixed;
             inset: 0;
@@ -537,15 +536,26 @@
 
         .about-text {
             color: var(--text-body);
-            font-size: 1em;
+            font-size: 0.96em;
+        }
+
+        .about-goals-list {
+            margin: 10px 0 0 0;
+            padding-left: 20px;
+            font-size: 0.92em;
+            color: var(--text-body);
+        }
+
+        .about-goals-list li {
+            margin-bottom: 5px;
         }
 
         .highlight-strip {
             display: grid;
             grid-template-columns: 1fr;
             gap: 10px;
-            margin-top: 24px;
-            padding-top: 20px;
+            margin-top: 20px;
+            padding-top: 18px;
             border-top: 1px dashed var(--rosy-pink);
         }
 
@@ -553,7 +563,7 @@
             background-color: var(--bg-cream);
             border: 1px solid var(--rosy-pink);
             border-radius: 12px;
-            padding: 13px 18px;
+            padding: 12px 16px;
             display: flex;
             flex-direction: column;
             align-items: flex-start;
@@ -607,21 +617,21 @@
         .skills-stack {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 14px;
         }
 
         .skill-group {
             background-color: var(--bg-cream);
             border: 1px solid var(--rosy-pink);
             border-radius: 12px;
-            padding: 16px 20px;
+            padding: 14px 18px;
             transition: background-color 0.3s ease, border-color 0.3s ease;
         }
 
         .skill-group h3 {
             margin-top: 0;
-            margin-bottom: 12px;
-            font-size: 1.05em;
+            margin-bottom: 10px;
+            font-size: 1.02em;
             color: var(--espresso-brown);
         }
 
@@ -634,9 +644,9 @@
         .skill-pill {
             background-color: var(--blush-pink);
             color: var(--espresso-brown);
-            font-size: 0.82em;
+            font-size: 0.8em;
             font-weight: 500;
-            padding: 5px 13px;
+            padding: 4px 12px;
             border-radius: 20px;
             border: 1px solid var(--rosy-pink);
             transition: transform 0.2s ease, background-color 0.2s ease;
@@ -649,6 +659,42 @@
 
         .skill-pill:hover {
             transform: translateY(-2px);
+        }
+
+        .skills-table-wrap {
+            margin-top: 14px;
+            background-color: var(--bg-cream);
+            border: 1px solid var(--rosy-pink);
+            border-radius: 12px;
+            padding: 12px 14px;
+            overflow-x: auto;
+        }
+
+        .skills-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82em;
+            text-align: left;
+        }
+
+        .skills-table th,
+        .skills-table td {
+            padding: 7px 10px;
+            border-bottom: 1px solid var(--rosy-pink);
+        }
+
+        .skills-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .skills-table th {
+            color: var(--espresso-brown);
+            font-weight: 600;
+            background-color: var(--blush-pink);
+        }
+
+        body.dark-mode .skills-table th {
+            background-color: var(--surface-soft);
         }
 
         .project-grid {
@@ -1312,14 +1358,14 @@
         }
 
         .contact-card {
-            max-width: 860px;
+            max-width: 920px;
             margin: 0 auto;
             background: linear-gradient(135deg, var(--contact-grad-start) 0%, var(--contact-grad-end) 100%);
             border: 1px solid var(--rosy-pink);
             border-radius: 28px;
             padding: 40px 42px;
             display: grid;
-            grid-template-columns: 1.05fr 1.15fr;
+            grid-template-columns: 1fr 1fr;
             gap: 34px;
             align-items: center;
             box-shadow: 0 14px 36px var(--shadow-color);
@@ -1354,9 +1400,49 @@
 
         .contact-info p {
             margin-top: 0;
-            margin-bottom: 22px;
+            margin-bottom: 18px;
             color: var(--text-body);
-            font-size: 0.96em;
+            font-size: 0.94em;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-field label {
+            font-size: 0.8em;
+            font-weight: 600;
+            color: var(--espresso-brown);
+        }
+
+        .form-field input,
+        .form-field textarea {
+            font-family: inherit;
+            font-size: 0.88em;
+            color: var(--espresso-brown);
+            background-color: var(--surface-white);
+            border: 1.5px solid var(--rosy-pink);
+            border-radius: 12px;
+            padding: 9px 12px;
+            box-sizing: border-box;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-field input:focus,
+        .form-field textarea:focus {
+            outline: none;
+            border-color: var(--espresso-brown);
+            box-shadow: 0 0 0 3px rgba(249, 208, 227, 0.45);
         }
 
         .social-links {
@@ -1375,8 +1461,10 @@
             border: 1.5px solid var(--espresso-brown);
             padding: 10px 22px;
             border-radius: 24px;
-            font-size: 0.9em;
+            font-size: 0.88em;
             font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
             transition: transform 0.2s ease, background-color 0.25s ease, color 0.25s ease;
         }
 
@@ -1687,7 +1775,7 @@
     <header class="top-bar">
         <a href="#about" class="brand-name">Ann Nicole M. Diamante</a>
         <div class="nav-group">
-            <nav class="nav-links">
+            <nav class="nav-links" aria-label="Primary Navigation">
                 <a href="#about">About &amp; Skills</a>
                 <a href="#projects">Projects</a>
                 <a href="#gallery">Gallery</a>
@@ -1775,6 +1863,10 @@
                         <div class="about-text">
                             <p>I am an IT student currently exploring the basics of web development and user interface design. I am still a beginner when it comes to coding, but I am learning the foundations of HTML and CSS by building small projects like this portfolio.</p>
                             <p>Outside of programming, I really enjoy visual art, graphic design, and making presentation decks. My main goal right now is to step out of my comfort zone, improve my technical skills, and learn how to bring my design ideas to life.</p>
+                            <ul class="about-goals-list">
+                                <li><strong>Hobbies &amp; Interests:</strong> Visual art, graphic design, branding, and making presentation decks</li>
+                                <li><strong>Goals:</strong> Strengthen HTML, CSS, and JavaScript skills while building clean, user-friendly interfaces</li>
+                            </ul>
                         </div>
 
                         <div class="highlight-strip">
@@ -1800,20 +1892,23 @@
                             <div class="skill-group">
                                 <h3>Web &amp; Database</h3>
                                 <div class="skill-pills">
-                                    <span class="skill-pill">HTML5</span>
-                                    <span class="skill-pill">CSS3</span>
+                                    <span class="skill-pill">HTML</span>
+                                    <span class="skill-pill">CSS</span>
+                                    <span class="skill-pill">JavaScript</span>
                                     <span class="skill-pill">Basic SQL</span>
                                 </div>
                             </div>
 
                             <div class="skill-group">
-                                <h3>UI/UX &amp; Creative Design</h3>
+                                <h3>UI/UX, Creative &amp; Core Skills</h3>
                                 <div class="skill-pills">
                                     <span class="skill-pill">UI Prototyping</span>
                                     <span class="skill-pill">Wireframing</span>
                                     <span class="skill-pill">Graphic Design</span>
                                     <span class="skill-pill">Visual Art</span>
-                                    <span class="skill-pill">Presentation Decks</span>
+                                    <span class="skill-pill">Making Presentation Decks</span>
+                                    <span class="skill-pill">Communication Skills</span>
+                                    <span class="skill-pill">Problem Solving</span>
                                 </div>
                             </div>
 
@@ -1828,6 +1923,35 @@
                                     <span class="skill-pill">Microsoft Office</span>
                                 </div>
                             </div>
+                        </div>
+
+                        <div class="skills-table-wrap">
+                            <table class="skills-table">
+                                <thead>
+                                    <tr>
+                                        <th>Skill</th>
+                                        <th>Category</th>
+                                        <th>Focus</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>HTML &amp; CSS</td>
+                                        <td>Web Development</td>
+                                        <td>Structure, styling, and layouts</td>
+                                    </tr>
+                                    <tr>
+                                        <td>JavaScript</td>
+                                        <td>Web Development</td>
+                                        <td>Interactive toggles and alerts</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Communication &amp; Problem Solving</td>
+                                        <td>Core &amp; Design</td>
+                                        <td>Teamwork, decks, and UI flows</td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                     <span class="page-number">02</span>
@@ -1854,7 +1978,7 @@
                             <span class="tag">Figma Prototype</span>
                         </div>
                         <div class="card-actions">
-                            <a href="https://www.figma.com/proto/Z9Pwp96G6iDYp6Mgc9vI0x/master?node-id=774-1067&p=f&t=WtdM5l8GoUVnULWc-1&scaling=scale-down&content-scaling=fixed&page-id=1%3A3&starting-point-node-id=774%3A1067" target="_blank" class="btn-outline">View Prototype</a>
+                            <a href="https://www.figma.com/proto/Z9Pwp96G6iDYp6Mgc9vI0x/master?node-id=774-1067&p=f&t=WtdM5l8GoUVnULWc-1&scaling=scale-down&content-scaling=fixed&page-id=1%3A3&starting-point-node-id=774%3A1067" target="_blank" rel="noopener noreferrer" class="btn-outline">View Prototype</a>
                         </div>
                     </div>
                 </div>
@@ -1986,10 +2110,26 @@
                     <span class="contact-eyebrow">Say Hello</span>
                     <h2>Let's Connect</h2>
                     <p>Whether you scanned my business card or found my portfolio online, feel free to reach out for collaborations, UI/UX design projects, or just to say hi!</p>
-                    <div class="social-links">
-                        <a href="mailto:annnicolediamante@gmail.com" class="social-btn social-btn-primary">Email Me</a>
-                        <a href="https://www.linkedin.com/in/nicole-diamante" target="_blank" rel="noopener noreferrer" class="social-btn">LinkedIn &#8599;</a>
-                    </div>
+
+                    <form id="portfolioContactForm" class="contact-form">
+                        <div class="form-field">
+                            <label for="contactName">Name</label>
+                            <input type="text" id="contactName" name="name" placeholder="Your name" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="contactEmail">Email Address</label>
+                            <input type="email" id="contactEmail" name="email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" name="message" rows="3" placeholder="Write your message here..." required></textarea>
+                        </div>
+                        <div class="social-links">
+                            <button type="submit" class="social-btn social-btn-primary">Submit</button>
+                            <a href="mailto:annnicolediamante@gmail.com" class="social-btn">Email Me</a>
+                            <a href="https://www.linkedin.com/in/nicole-diamante" target="_blank" rel="noopener noreferrer" class="social-btn">LinkedIn &#8599;</a>
+                        </div>
+                    </form>
                 </div>
 
                 <div class="flip-card-showcase">
@@ -2226,7 +2366,6 @@
 
         syncFolderCounts();
 
-        // Auto-cycling slideshow preview for closed folder cards
         function initFolderPreviewSlideshows() {
             document.querySelectorAll('.folder-card').forEach((cardEl, folderIdx) => {
                 const folderKey = cardEl.getAttribute('data-folder');
@@ -2441,6 +2580,15 @@
             }
         });
 
+        const contactForm = document.getElementById('portfolioContactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for contacting me!');
+                contactForm.reset();
+            });
+        }
+
         const flipCardScene = document.getElementById('businessCardFlip');
         const flipCardTrigger = document.getElementById('flipCardTrigger');
         const quietCloverMarkup = '<span class="quiet-clover-symbol" aria-hidden="true">&#9752;&#65038;</span>';
@@ -2526,7 +2674,6 @@
             revealItems.forEach((el) => revealObserver.observe(el));
         }
 
-        // Generate interactive fireflies visible only in dark mode
         const fireflyLayer = document.getElementById('fireflyLayer');
         if (fireflyLayer && !prefersReducedMotion) {
             const fireflyConfigs = [
