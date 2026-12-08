@@ -54,7 +54,58 @@
             transition: background-color 0.3s ease, color 0.3s ease;
         }
 
-        /* Top Navigation Bar */
+        .fireflies-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            display: none;
+            overflow: hidden;
+        }
+
+        body.dark-mode .fireflies-layer {
+            display: block;
+        }
+
+        .firefly {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 244, 198, 0.95) 0%, rgba(255, 212, 134, 0.55) 55%, rgba(255, 198, 128, 0) 100%);
+            box-shadow: 0 0 10px rgba(255, 218, 145, 0.45), 0 0 22px rgba(255, 198, 138, 0.22);
+            pointer-events: auto;
+            cursor: pointer;
+            animation: fireflyDrift var(--drift-duration, 14s) ease-in-out infinite alternate;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        .firefly.is-pulsed {
+            transform: scale(1.9);
+            opacity: 1;
+            box-shadow: 0 0 16px rgba(255, 232, 175, 0.8), 0 0 32px rgba(255, 206, 138, 0.45);
+        }
+
+        @keyframes fireflyDrift {
+            0% {
+                transform: translate(0px, 0px);
+                opacity: 0.45;
+            }
+            50% {
+                opacity: 0.92;
+            }
+            100% {
+                transform: translate(var(--dx, 28px), var(--dy, -24px));
+                opacity: 0.55;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .firefly {
+                animation: none;
+            }
+        }
+
         .top-bar {
             position: sticky;
             top: 0;
@@ -134,7 +185,6 @@
             transform: translateY(-1px);
         }
 
-        /* Striped Pink Hero Banner (Image 6) */
         .hero-wrapper {
             background-image: repeating-linear-gradient(
                 90deg,
@@ -169,7 +219,52 @@
             border: 1px solid var(--border-pink);
         }
 
-        /* Notched Ribbon Badge Overlapping Top Center (Image 6) */
+        .marquee-bulbs-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 3;
+            display: none;
+        }
+
+        body.dark-mode .marquee-bulbs-layer {
+            display: block;
+        }
+
+        .marquee-bulb {
+            position: absolute;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(
+                circle at 35% 35%,
+                rgba(255, 245, 206, 0.92) 0%,
+                rgba(255, 216, 140, 0.58) 55%,
+                rgba(255, 196, 128, 0.12) 100%
+            );
+            box-shadow:
+                0 0 8px rgba(255, 214, 138, 0.34),
+                0 0 18px rgba(255, 198, 138, 0.16);
+            opacity: 0.82;
+            animation: bulbBreath 3.6s ease-in-out infinite alternate;
+        }
+
+        @keyframes bulbBreath {
+            0% {
+                opacity: 0.65;
+            }
+            100% {
+                opacity: 0.95;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .marquee-bulb {
+                animation: none;
+            }
+        }
+
         .hero-ribbon {
             position: absolute;
             top: -16px;
@@ -184,6 +279,7 @@
             box-shadow: 0 4px 10px rgba(60, 33, 21, 0.1);
             letter-spacing: 0.3px;
             white-space: nowrap;
+            z-index: 6;
         }
 
         .hero-ribbon::before,
@@ -243,7 +339,6 @@
             color: var(--text-body);
         }
 
-        /* Main Container */
         .container {
             max-width: 1060px;
             margin: 0 auto;
@@ -293,7 +388,6 @@
             align-items: start;
         }
 
-        /* Section 1: Little Details About Me */
         .mbti-card {
             display: flex;
             flex-direction: column;
@@ -369,24 +463,11 @@
             border: 1.5px solid var(--espresso-brown);
         }
 
-        /* Carousel / Slideshow Styled Like Image 1 */
-        .carousel-frame {
-            border: 1px solid var(--border-pink);
-            border-radius: 18px;
-            padding: 14px;
-            background: var(--card-bg);
-        }
-
-        .carousel-inner-dashed {
-            border: 1px dashed var(--border-pink);
-            border-radius: 14px;
-            padding: 12px;
-        }
-
         .carousel-stage {
             position: relative;
             background: var(--stage-bg);
-            border-radius: 12px;
+            border: 1px solid var(--border-pink);
+            border-radius: 14px;
             min-height: 250px;
             padding: 36px 56px 44px;
             display: flex;
@@ -529,7 +610,6 @@
             transform: scale(1.15);
         }
 
-        /* Cozy Stacked Bookshelf (Restored Stacked Layout) */
         .bookshelf-stack-wrapper {
             display: flex;
             flex-direction: column;
@@ -612,7 +692,6 @@
             box-shadow: 0 6px 14px var(--shadow-tint);
         }
 
-        /* Section 3: Playlists & On-Repeats */
         .spotify-placeholder {
             background: var(--soft-panel);
             border: 1.5px dashed var(--border-pink);
@@ -656,7 +735,6 @@
             margin-bottom: 8px;
         }
 
-        /* Section 5: Hobbies & Affirmations Jar */
         .hobby-pills {
             display: flex;
             flex-wrap: wrap;
@@ -733,6 +811,8 @@
 </head>
 <body>
 
+    <div class="fireflies-layer" id="firefliesLayer" aria-hidden="true"></div>
+
     <header class="top-bar">
         <a href="index.html#about" class="back-pill">← Back to Profile</a>
 
@@ -749,8 +829,9 @@
     </header>
 
     <section class="hero-wrapper">
-        <div class="hero-card">
-            <div class="hero-ribbon">get to know me</div>
+        <div class="hero-card" id="heroCard">
+            <div class="marquee-bulbs-layer" id="marqueeBulbsLayer" aria-hidden="true"></div>
+            <div class="hero-ribbon" id="heroRibbon">get to know me</div>
             <p class="hero-kicker">A LITTLE PEEK INTO</p>
             <h1 class="hero-title">My World</h1>
             <p class="hero-subtitle">A quiet corner for my hobbies, music on repeat, and little side quests.</p>
@@ -759,7 +840,6 @@
 
     <main class="container">
 
-        <!-- Section 1: Little Details About Me -->
         <section id="details">
             <h2 class="section-heading">Little Details About Me</h2>
             <div class="two-col">
@@ -803,72 +883,60 @@
             </div>
         </section>
 
-        <!-- Section 2: My Favorites -->
         <section id="favorites">
             <h2 class="section-heading">My Favorites</h2>
             <div class="two-col" style="margin-bottom: 24px;">
-                <!-- A Few of My Favorite Things -->
                 <div class="card">
                     <h3 class="card-title">A Few of My Favorite Things</h3>
-                    <div class="carousel-frame">
-                        <div class="carousel-inner-dashed">
-                            <div class="carousel-stage" data-carousel="fav-things">
-                                <span class="carousel-counter">1 / 3</span>
-                                <button type="button" class="carousel-arrow prev" aria-label="Previous favorite">‹</button>
+                    <div class="carousel-stage" data-carousel="fav-things">
+                        <span class="carousel-counter">1 / 3</span>
+                        <button type="button" class="carousel-arrow prev" aria-label="Previous favorite">‹</button>
 
-                                <div class="carousel-slide active">
-                                    <div class="slide-media-box">Favorite Item 1 Image Placeholder</div>
-                                    <p class="slide-caption">Favorite Item 1 — add caption here.</p>
-                                </div>
-                                <div class="carousel-slide">
-                                    <div class="slide-media-box">Favorite Item 2 Image Placeholder</div>
-                                    <p class="slide-caption">Favorite Item 2 — add caption here.</p>
-                                </div>
-                                <div class="carousel-slide">
-                                    <div class="slide-media-box">Favorite Item 3 Image Placeholder</div>
-                                    <p class="slide-caption">Favorite Item 3 — add caption here.</p>
-                                </div>
-
-                                <button type="button" class="carousel-arrow next" aria-label="Next favorite">›</button>
-                                <div class="carousel-dots"></div>
-                            </div>
+                        <div class="carousel-slide active">
+                            <div class="slide-media-box">Favorite Item 1 Image Placeholder</div>
+                            <p class="slide-caption">Favorite Item 1 — add caption here.</p>
                         </div>
+                        <div class="carousel-slide">
+                            <div class="slide-media-box">Favorite Item 2 Image Placeholder</div>
+                            <p class="slide-caption">Favorite Item 2 — add caption here.</p>
+                        </div>
+                        <div class="carousel-slide">
+                            <div class="slide-media-box">Favorite Item 3 Image Placeholder</div>
+                            <p class="slide-caption">Favorite Item 3 — add caption here.</p>
+                        </div>
+
+                        <button type="button" class="carousel-arrow next" aria-label="Next favorite">›</button>
+                        <div class="carousel-dots"></div>
                     </div>
                 </div>
 
-                <!-- Favorite Movies & Series -->
                 <div class="card">
                     <h3 class="card-title">Favorite Movies &amp; Series</h3>
-                    <div class="carousel-frame">
-                        <div class="carousel-inner-dashed">
-                            <div class="carousel-stage" data-carousel="fav-watch">
-                                <span class="carousel-counter">1 / 2</span>
-                                <button type="button" class="carousel-arrow prev" aria-label="Previous shows">‹</button>
+                    <div class="carousel-stage" data-carousel="fav-watch">
+                        <span class="carousel-counter">1 / 2</span>
+                        <button type="button" class="carousel-arrow prev" aria-label="Previous shows">‹</button>
 
-                                <div class="carousel-slide active">
-                                    <div class="poster-trio">
-                                        <div class="poster-slot"><strong>Title 1</strong><span>Poster Placeholder</span></div>
-                                        <div class="poster-slot"><strong>Title 2</strong><span>Poster Placeholder</span></div>
-                                        <div class="poster-slot"><strong>Title 3</strong><span>Poster Placeholder</span></div>
-                                    </div>
-                                </div>
-                                <div class="carousel-slide">
-                                    <div class="poster-trio">
-                                        <div class="poster-slot"><strong>Title 4</strong><span>Poster Placeholder</span></div>
-                                        <div class="poster-slot"><strong>Title 5</strong><span>Poster Placeholder</span></div>
-                                        <div class="poster-slot"><strong>Title 6</strong><span>Poster Placeholder</span></div>
-                                    </div>
-                                </div>
-
-                                <button type="button" class="carousel-arrow next" aria-label="Next shows">›</button>
-                                <div class="carousel-dots"></div>
+                        <div class="carousel-slide active">
+                            <div class="poster-trio">
+                                <div class="poster-slot"><strong>Title 1</strong><span>Poster Placeholder</span></div>
+                                <div class="poster-slot"><strong>Title 2</strong><span>Poster Placeholder</span></div>
+                                <div class="poster-slot"><strong>Title 3</strong><span>Poster Placeholder</span></div>
                             </div>
                         </div>
+                        <div class="carousel-slide">
+                            <div class="poster-trio">
+                                <div class="poster-slot"><strong>Title 4</strong><span>Poster Placeholder</span></div>
+                                <div class="poster-slot"><strong>Title 5</strong><span>Poster Placeholder</span></div>
+                                <div class="poster-slot"><strong>Title 6</strong><span>Poster Placeholder</span></div>
+                            </div>
+                        </div>
+
+                        <button type="button" class="carousel-arrow next" aria-label="Next shows">›</button>
+                        <div class="carousel-dots"></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Cozy Stacked Bookshelf (Stacked Horizontal Books) -->
             <div class="card">
                 <h3 class="card-title">Cozy Stacked Bookshelf</h3>
                 <div class="bookshelf-stack-wrapper">
@@ -891,7 +959,6 @@
             </div>
         </section>
 
-        <!-- Section 3: My Playlists & On-Repeats -->
         <section id="music">
             <h2 class="section-heading">My Playlists &amp; On-Repeats</h2>
             <div class="card">
@@ -940,71 +1007,59 @@
             </div>
         </section>
 
-        <!-- Section 4: My Photography & Art -->
         <section id="gallery">
             <h2 class="section-heading">My Photography &amp; Art</h2>
             <div class="two-col">
-                <!-- Some of My Favorite Shots -->
                 <div class="card">
                     <h3 class="card-title">Some of My Favorite Shots</h3>
-                    <div class="carousel-frame">
-                        <div class="carousel-inner-dashed">
-                            <div class="carousel-stage" data-carousel="fav-shots">
-                                <span class="carousel-counter">1 / 3</span>
-                                <button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button>
+                    <div class="carousel-stage" data-carousel="fav-shots">
+                        <span class="carousel-counter">1 / 3</span>
+                        <button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button>
 
-                                <div class="carousel-slide active">
-                                    <div class="slide-media-box">Photo Placeholder 1</div>
-                                    <p class="slide-caption">Candid shot or sky view caption placeholder 1.</p>
-                                </div>
-                                <div class="carousel-slide">
-                                    <div class="slide-media-box">Photo Placeholder 2</div>
-                                    <p class="slide-caption">Candid shot or sky view caption placeholder 2.</p>
-                                </div>
-                                <div class="carousel-slide">
-                                    <div class="slide-media-box">Photo Placeholder 3</div>
-                                    <p class="slide-caption">Candid shot or sky view caption placeholder 3.</p>
-                                </div>
-
-                                <button type="button" class="carousel-arrow next" aria-label="Next photo">›</button>
-                                <div class="carousel-dots"></div>
-                            </div>
+                        <div class="carousel-slide active">
+                            <div class="slide-media-box">Photo Placeholder 1</div>
+                            <p class="slide-caption">Candid shot or sky view caption placeholder 1.</p>
                         </div>
+                        <div class="carousel-slide">
+                            <div class="slide-media-box">Photo Placeholder 2</div>
+                            <p class="slide-caption">Candid shot or sky view caption placeholder 2.</p>
+                        </div>
+                        <div class="carousel-slide">
+                            <div class="slide-media-box">Photo Placeholder 3</div>
+                            <p class="slide-caption">Candid shot or sky view caption placeholder 3.</p>
+                        </div>
+
+                        <button type="button" class="carousel-arrow next" aria-label="Next photo">›</button>
+                        <div class="carousel-dots"></div>
                     </div>
                 </div>
 
-                <!-- Some of My Art Works -->
                 <div class="card">
                     <h3 class="card-title">Some of My Art Works</h3>
-                    <div class="carousel-frame">
-                        <div class="carousel-inner-dashed">
-                            <div class="carousel-stage" data-carousel="fav-art">
-                                <span class="carousel-counter">1 / 3</span>
-                                <button type="button" class="carousel-arrow prev" aria-label="Previous artwork">‹</button>
+                    <div class="carousel-stage" data-carousel="fav-art">
+                        <span class="carousel-counter">1 / 3</span>
+                        <button type="button" class="carousel-arrow prev" aria-label="Previous artwork">‹</button>
 
-                                <div class="carousel-slide active">
-                                    <div class="slide-media-box">Artwork Placeholder 1</div>
-                                    <p class="slide-caption">Artwork title &amp; medium placeholder 1.</p>
-                                </div>
-                                <div class="carousel-slide">
-                                    <div class="slide-media-box">Artwork Placeholder 2</div>
-                                    <p class="slide-caption">Artwork title &amp; medium placeholder 2.</p>
-                                </div>
-                                <div class="carousel-slide">
-                                    <div class="slide-media-box">Artwork Placeholder 3</div>
-                                    <p class="slide-caption">Artwork title &amp; medium placeholder 3.</p>
-                                </div>
-
-                                <button type="button" class="carousel-arrow next" aria-label="Next artwork">›</button>
-                                <div class="carousel-dots"></div>
-                            </div>
+                        <div class="carousel-slide active">
+                            <div class="slide-media-box">Artwork Placeholder 1</div>
+                            <p class="slide-caption">Artwork title &amp; medium placeholder 1.</p>
                         </div>
+                        <div class="carousel-slide">
+                            <div class="slide-media-box">Artwork Placeholder 2</div>
+                            <p class="slide-caption">Artwork title &amp; medium placeholder 2.</p>
+                        </div>
+                        <div class="carousel-slide">
+                            <div class="slide-media-box">Artwork Placeholder 3</div>
+                            <p class="slide-caption">Artwork title &amp; medium placeholder 3.</p>
+                        </div>
+
+                        <button type="button" class="carousel-arrow next" aria-label="Next artwork">›</button>
+                        <div class="carousel-dots"></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Section 5: Hobbies & Affirmations Jar -->
         <section id="hobbies">
             <h2 class="section-heading">Hobbies &amp; Little Side Quests</h2>
             <div class="two-col">
@@ -1035,21 +1090,98 @@
     </footer>
 
     <script>
-        // Synced Dark Mode Toggle
         const themeToggle = document.getElementById('themeToggle');
+        const bulbsLayer = document.getElementById('marqueeBulbsLayer');
+        const heroCard = document.getElementById('heroCard');
+        const heroRibbon = document.getElementById('heroRibbon');
+        const firefliesLayer = document.getElementById('firefliesLayer');
+
+        function renderHeroBulbs() {
+            if (!bulbsLayer || !heroCard || !heroRibbon) return;
+            bulbsLayer.innerHTML = '';
+
+            const cardRect = heroCard.getBoundingClientRect();
+            const ribbonRect = heroRibbon.getBoundingClientRect();
+            const width = cardRect.width;
+            const height = cardRect.height;
+            if (width < 40 || height < 40) return;
+
+            const pad = 16;
+            const spacing = 36;
+            const points = [];
+
+            for (let x = pad; x <= width - pad; x += spacing) {
+                points.push({ x, y: 0 });
+                points.push({ x, y: height });
+            }
+            for (let y = spacing; y <= height - pad; y += spacing) {
+                points.push({ x: 0, y });
+                points.push({ x: width, y });
+            }
+
+            const rLeft = ribbonRect.left - cardRect.left - 16;
+            const rRight = ribbonRect.right - cardRect.left + 16;
+            const rTop = ribbonRect.top - cardRect.top - 14;
+            const rBottom = ribbonRect.bottom - cardRect.top + 14;
+
+            points.forEach((pt, idx) => {
+                if (pt.x >= rLeft && pt.x <= rRight && pt.y >= rTop && pt.y <= rBottom) {
+                    return;
+                }
+                const bulb = document.createElement('span');
+                bulb.className = 'marquee-bulb';
+                bulb.style.left = `${pt.x}px`;
+                bulb.style.top = `${pt.y}px`;
+                bulb.style.animationDelay = `${(idx % 6) * 0.45}s`;
+                bulbsLayer.appendChild(bulb);
+            });
+        }
+
+        function renderFireflies() {
+            if (!firefliesLayer) return;
+            firefliesLayer.innerHTML = '';
+            const count = 14;
+
+            for (let i = 0; i < count; i++) {
+                const fly = document.createElement('span');
+                fly.className = 'firefly';
+                fly.style.left = `${8 + ((i * 19) % 84)}%`;
+                fly.style.top = `${10 + ((i * 23) % 78)}%`;
+                fly.style.setProperty('--dx', `${(i % 2 === 0 ? 1 : -1) * (18 + (i % 4) * 9)}px`);
+                fly.style.setProperty('--dy', `${(i % 3 === 0 ? -1 : 1) * (14 + (i % 3) * 8)}px`);
+                fly.style.setProperty('--drift-duration', `${11 + (i % 5) * 2.5}s`);
+                fly.style.animationDelay = `${(i % 7) * 0.7}s`;
+
+                fly.addEventListener('click', () => {
+                    fly.classList.remove('is-pulsed');
+                    void fly.offsetWidth;
+                    fly.classList.add('is-pulsed');
+                    setTimeout(() => fly.classList.remove('is-pulsed'), 550);
+                });
+
+                firefliesLayer.appendChild(fly);
+            }
+        }
+
         if (localStorage.getItem('portfolioTheme') === 'dark') {
             document.body.classList.add('dark-mode');
             themeToggle.textContent = 'Light Mode';
         }
+
+        renderFireflies();
+        requestAnimationFrame(renderHeroBulbs);
+        window.addEventListener('resize', renderHeroBulbs);
 
         themeToggle.addEventListener('click', () => {
             document.body.classList.toggle('dark-mode');
             const isDark = document.body.classList.contains('dark-mode');
             localStorage.setItem('portfolioTheme', isDark ? 'dark' : 'light');
             themeToggle.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+            if (isDark) {
+                requestAnimationFrame(renderHeroBulbs);
+            }
         });
 
-        // Unified Carousel Controller (Image 1 Style)
         document.querySelectorAll('.carousel-stage').forEach((stage) => {
             const slides = Array.from(stage.querySelectorAll('.carousel-slide'));
             const counter = stage.querySelector('.carousel-counter');
@@ -1081,7 +1213,6 @@
             showSlide(0);
         });
 
-        // Affirmations Jar
         const notes = [
             '"Take things one gentle step at a time—you are growing even on quiet days."',
             '"Your creativity does not need to rush to be meaningful."',
