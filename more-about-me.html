@@ -20,28 +20,28 @@
             --text-body: #593a2c;
             --surface-white: #ffffff;
             --topbar-bg: rgba(254, 248, 238, 0.95);
-            --card-shadow: rgba(60, 33, 21, 0.05);
-            --card-shadow-hover: rgba(60, 33, 21, 0.11);
-            --firefly-color: #fff6cf;
-            --firefly-glow: rgba(255, 224, 150, 0.85);
-            --bulb-core: rgba(255, 245, 218, 0.78);
-            --bulb-halo: rgba(255, 224, 166, 0.28);
+            --card-shadow: rgba(60, 33, 21, 0.08);
+            --card-shadow-hover: rgba(60, 33, 21, 0.14);
+            --stripe-color: rgba(249, 208, 227, 0.28);
+            --bulb-core: rgba(255, 245, 208, 0.9);
+            --bulb-mid: rgba(255, 214, 138, 0.52);
+            --bulb-glow: rgba(255, 198, 136, 0.24);
         }
 
         html.dark-mode {
             --bg-cream: #3a314e;
-            --blush-pink: #312844;
+            --blush-pink: #2c243d;
             --rosy-pink: #6a587a;
             --espresso-brown: #f6e7ef;
             --text-body: #e5d6e2;
             --surface-white: #473c5e;
-            --topbar-bg: rgba(58, 49, 78, 0.94);
-            --card-shadow: rgba(15, 11, 24, 0.22);
-            --card-shadow-hover: rgba(15, 11, 24, 0.34);
-            --firefly-color: #fff3bd;
-            --firefly-glow: rgba(255, 214, 130, 0.92);
-            --bulb-core: rgba(255, 244, 216, 0.82);
-            --bulb-halo: rgba(247, 206, 154, 0.32);
+            --topbar-bg: rgba(44, 36, 61, 0.94);
+            --card-shadow: rgba(15, 11, 24, 0.28);
+            --card-shadow-hover: rgba(15, 11, 24, 0.4);
+            --stripe-color: rgba(106, 88, 122, 0.26);
+            --bulb-core: rgba(255, 244, 202, 0.88);
+            --bulb-mid: rgba(255, 212, 134, 0.5);
+            --bulb-glow: rgba(255, 196, 132, 0.28);
         }
 
         html {
@@ -59,54 +59,11 @@
             transition: background-color 0.35s ease, color 0.35s ease;
         }
 
-        .fireflies-layer {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 60;
-            overflow: hidden;
-        }
-
-        html:not(.dark-mode) .fireflies-layer {
-            display: none;
-        }
-
-        .firefly {
-            position: absolute;
-            border-radius: 50%;
-            background: radial-gradient(circle, var(--firefly-color) 0%, var(--firefly-glow) 45%, rgba(255, 224, 150, 0) 75%);
-            box-shadow: 0 0 10px var(--firefly-glow), 0 0 18px rgba(255, 205, 230, 0.35);
-            opacity: 0;
-            will-change: transform, opacity;
-            animation: fireflyDrift var(--drift-duration, 14s) ease-in-out var(--drift-delay, 0s) infinite;
-        }
-
-        @keyframes fireflyDrift {
-            0% {
-                opacity: 0;
-                transform: translate3d(0, 12px, 0) scale(0.75);
-            }
-            20% {
-                opacity: var(--peak-opacity, 0.65);
-            }
-            50% {
-                opacity: calc(var(--peak-opacity, 0.65) * 0.45);
-                transform: translate3d(var(--drift-x, 18px), calc(var(--drift-y, -24px) * 0.5), 0) scale(1.08);
-            }
-            80% {
-                opacity: var(--peak-opacity, 0.65);
-            }
-            100% {
-                opacity: 0;
-                transform: translate3d(calc(var(--drift-x, 18px) * -0.45), var(--drift-y, -24px), 0) scale(0.8);
-            }
-        }
-
         .top-bar {
             background-color: var(--topbar-bg);
             backdrop-filter: blur(6px);
             border-bottom: 1px solid var(--rosy-pink);
-            padding: 15px 30px;
+            padding: 14px 28px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -119,42 +76,45 @@
         }
 
         .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             text-decoration: none;
             color: var(--espresso-brown);
-            font-size: 0.86em;
+            background-color: var(--surface-white);
+            border: 1.5px solid var(--rosy-pink);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.84em;
             font-weight: 600;
-            padding: 5px 12px;
-            border-radius: 16px;
-            background-color: var(--blush-pink);
-            border: 1px solid var(--rosy-pink);
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
         }
 
         .back-link:hover {
-            transform: translateX(-2px);
+            background-color: var(--blush-pink);
             border-color: var(--espresso-brown);
+            transform: translateX(-2px);
         }
 
         .top-bar-right {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 16px;
         }
 
         .brand-name {
             font-weight: 600;
             color: var(--espresso-brown);
-            font-size: 0.9em;
-            letter-spacing: 0.8px;
+            font-size: 0.88em;
+            letter-spacing: 1px;
             text-transform: uppercase;
-            text-decoration: none;
         }
 
         .theme-toggle {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background-color: var(--bg-cream);
+            background-color: var(--surface-white);
             color: var(--espresso-brown);
             border: 1.5px solid var(--rosy-pink);
             border-radius: 20px;
@@ -172,496 +132,197 @@
         }
 
         .world-hero {
+            position: relative;
             background-color: var(--blush-pink);
             background-image: repeating-linear-gradient(
                 90deg,
-                rgba(249, 208, 227, 0.22) 0px,
-                rgba(249, 208, 227, 0.22) 18px,
-                transparent 18px,
-                transparent 44px
+                var(--stripe-color) 0px,
+                var(--stripe-color) 20px,
+                transparent 20px,
+                transparent 46px
             );
-            padding: 72px 28px 84px;
-            text-align: center;
+            padding: 76px 24px 86px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             transition: background-color 0.35s ease;
         }
 
-        .world-hero-card {
-            max-width: 780px;
-            margin: 0 auto;
-            background-color: var(--surface-white);
-            border: 1.5px solid var(--rosy-pink);
-            border-radius: 26px;
-            padding: 44px 32px 42px;
-            box-shadow: 0 14px 36px var(--card-shadow);
+        .marquee-frame {
             position: relative;
-            transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+            width: 100%;
+            max-width: 720px;
+            padding: 34px;
+            box-sizing: border-box;
         }
 
-        /* Soft marquee glowing orbs around the hero card in dark mode only */
-        .marquee-bulbs {
-            display: none;
+        .marquee-bulbs-layer {
             position: absolute;
-            inset: -10px;
+            inset: 0;
             pointer-events: none;
-            z-index: 2;
-        }
-
-        html.dark-mode .marquee-bulbs {
-            display: block;
+            z-index: 1;
         }
 
         .marquee-bulb {
             position: absolute;
-            width: 8px;
-            height: 8px;
+            width: 11px;
+            height: 11px;
+            margin-left: -5.5px;
+            margin-top: -5.5px;
             border-radius: 50%;
-            transform: translate(-50%, -50%);
-            background: radial-gradient(circle, var(--bulb-core) 0%, var(--bulb-halo) 62%, rgba(255, 224, 166, 0) 100%);
-            box-shadow: 0 0 7px var(--bulb-halo), 0 0 14px rgba(220, 177, 194, 0.16);
-            opacity: 0.62;
-            will-change: opacity, transform;
-            animation: softBulbPulse var(--bulb-dur, 4.8s) ease-in-out var(--bulb-delay, 0s) infinite;
+            background: radial-gradient(
+                circle at 35% 35%,
+                var(--bulb-core) 0%,
+                var(--bulb-mid) 58%,
+                transparent 100%
+            );
+            box-shadow:
+                0 0 8px var(--bulb-glow),
+                0 0 18px var(--bulb-glow);
+            opacity: 0.72;
+            transition: opacity 0.6s ease, transform 0.5s ease, box-shadow 0.5s ease;
         }
 
-        @keyframes softBulbPulse {
-            0%, 100% {
-                opacity: 0.42;
-                transform: translate(-50%, -50%) scale(0.92);
-            }
-            50% {
-                opacity: 0.85;
-                transform: translate(-50%, -50%) scale(1.08);
-            }
+        .marquee-bulb.is-soft-glow {
+            opacity: 0.92;
+            transform: scale(1.12);
+            box-shadow:
+                0 0 11px var(--bulb-glow),
+                0 0 22px var(--bulb-glow);
         }
 
-        .world-hero-content {
+        .world-card {
             position: relative;
-            z-index: 3;
+            z-index: 2;
+            background-color: var(--surface-white);
+            border: 1.5px solid var(--rosy-pink);
+            border-radius: 26px;
+            padding: 46px 36px;
+            text-align: center;
+            box-shadow: 0 16px 40px var(--card-shadow);
+            transition: background-color 0.35s ease, border-color 0.35s ease;
         }
 
-        .ribbon-badge {
+        .world-pill {
             display: inline-flex;
             align-items: center;
             gap: 6px;
             background-color: var(--blush-pink);
             color: var(--espresso-brown);
-            border: 1.5px solid var(--rosy-pink);
+            border: 1px solid var(--rosy-pink);
             border-radius: 20px;
-            padding: 5px 16px;
-            font-size: 0.78em;
+            padding: 5px 15px;
+            font-size: 0.8em;
             font-weight: 600;
-            letter-spacing: 0.6px;
             margin-bottom: 14px;
         }
 
-        .hero-eyebrow {
-            margin: 0 0 10px 0;
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.9em;
-            font-weight: 500;
-            letter-spacing: 2px;
+        .world-kicker {
+            margin: 0 0 8px 0;
+            font-size: 0.78em;
+            font-weight: 600;
+            letter-spacing: 1.6px;
             text-transform: uppercase;
-            color: var(--espresso-brown);
-            opacity: 0.8;
+            color: var(--text-body);
+            opacity: 0.82;
         }
 
-        .world-title {
-            margin: 0;
-            font-family: 'Peristiwa', cursive;
-            font-size: 7.4em;
-            font-weight: normal;
-            line-height: 1;
+        .world-script-title {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 4.6em;
+            line-height: 1.05;
             color: var(--espresso-brown);
+            margin: 0 0 14px 0;
+            font-weight: 400;
         }
 
         .world-subtitle {
-            margin: 18px auto 0;
-            max-width: 540px;
-            font-size: 0.98em;
+            margin: 0 auto;
+            max-width: 480px;
+            font-size: 0.96em;
             color: var(--text-body);
         }
 
-        .section-band {
-            padding: 70px 20px;
-            transition: background-color 0.35s ease;
-        }
-
-        .bg-cream {
-            background-color: var(--bg-cream);
-        }
-
-        .bg-pink {
-            background-color: var(--blush-pink);
-        }
-
-        .container {
-            max-width: 1120px;
+        .world-content {
+            max-width: 920px;
             margin: 0 auto;
-            position: relative;
-            z-index: 2;
-        }
-
-        .section-heading {
-            margin: 0 0 32px 0;
-            text-align: center;
-            font-size: 1.85em;
-            font-weight: 600;
-            color: var(--espresso-brown);
-        }
-
-        .snapshot-grid {
+            padding: 54px 24px 74px;
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 24px;
-            align-items: stretch;
         }
 
-        .personal-card {
+        .world-tile {
             background-color: var(--surface-white);
             border: 1.5px solid var(--rosy-pink);
             border-radius: 20px;
-            padding: 24px;
+            padding: 26px 28px;
             box-shadow: 0 10px 28px var(--card-shadow);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
             transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.35s ease;
         }
 
-        .personal-card:hover {
-            transform: translateY(-4px);
+        .world-tile:hover {
+            transform: translateY(-3px);
             box-shadow: 0 14px 34px var(--card-shadow-hover);
         }
 
-        .card-kicker {
-            display: inline-block;
-            font-size: 0.72em;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--espresso-brown);
-            background-color: var(--blush-pink);
-            padding: 3px 10px;
-            border-radius: 12px;
-            margin-bottom: 12px;
-            align-self: flex-start;
-        }
-
-        .mbti-showcase {
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            flex: 1;
-            gap: 12px;
-        }
-
-        .mbti-character-img {
-            width: 140px;
-            height: 150px;
-            object-fit: contain;
-            display: block;
-            border-radius: 14px;
-            background-color: var(--bg-cream);
-            border: 1px solid var(--rosy-pink);
-            padding: 8px;
-            box-sizing: border-box;
-        }
-
-        .mbti-type-heading {
-            margin: 0;
-            font-size: 1.25em;
-            font-weight: 600;
-            color: var(--espresso-brown);
-        }
-
-        .mbti-archetype {
-            margin: 0;
-            font-size: 0.92em;
-            font-weight: 500;
-            color: var(--text-body);
-        }
-
-        .placeholder-box {
-            width: 100%;
-            min-height: 150px;
-            border-radius: 14px;
-            border: 1.5px dashed var(--rosy-pink);
-            background-color: var(--bg-cream);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 16px;
-            box-sizing: border-box;
-            color: var(--espresso-brown);
-        }
-
-        .placeholder-box strong {
-            font-size: 0.92em;
-            font-weight: 600;
-        }
-
-        .placeholder-box span {
-            font-size: 0.78em;
-            opacity: 0.75;
-            margin-top: 4px;
-        }
-
-        .palette-swatches {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            margin-top: 12px;
-        }
-
-        .swatch-chip {
-            background-color: var(--bg-cream);
-            border: 1px solid var(--rosy-pink);
-            border-radius: 12px;
-            padding: 8px 6px;
-            text-align: center;
-        }
-
-        .swatch-color {
-            width: 100%;
-            height: 36px;
-            border-radius: 8px;
-            border: 1px solid rgba(60, 33, 21, 0.14);
-            margin-bottom: 6px;
-        }
-
-        .swatch-label {
-            display: block;
-            font-size: 0.7em;
-            font-weight: 600;
-            color: var(--espresso-brown);
-        }
-
-        .favorites-shelf-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 18px;
-        }
-
-        .shelf-item {
-            background-color: var(--surface-white);
-            border: 1.5px solid var(--rosy-pink);
-            border-bottom: 5px solid var(--rosy-pink);
-            border-radius: 16px;
-            padding: 20px;
-            text-align: center;
-        }
-
-        .shelf-item h3 {
-            margin: 8px 0 4px 0;
-            font-size: 1em;
-            color: var(--espresso-brown);
-        }
-
-        .shelf-item p {
-            margin: 0;
-            font-size: 0.84em;
-            opacity: 0.85;
-        }
-
-        .music-layout {
-            display: grid;
-            grid-template-columns: 1fr 1.15fr;
-            gap: 24px;
-            align-items: start;
-        }
-
-        .journal-entries {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .journal-entry {
-            background-color: var(--bg-cream);
-            border: 1px solid var(--rosy-pink);
-            border-left: 4px solid var(--espresso-brown);
-            border-radius: 14px;
-            padding: 14px 18px;
-        }
-
-        .journal-entry h4 {
-            margin: 0 0 4px 0;
-            font-size: 0.96em;
-            color: var(--espresso-brown);
-        }
-
-        .journal-entry p {
-            margin: 0;
-            font-size: 0.86em;
-            color: var(--text-body);
-        }
-
-        .book-stack-wrap {
-            background-color: var(--surface-white);
-            border: 1.5px solid var(--rosy-pink);
-            border-radius: 22px;
-            padding: 28px;
-            box-shadow: 0 10px 28px var(--card-shadow);
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-            align-items: center;
-        }
-
-        .book-stack {
-            display: flex;
-            flex-direction: column-reverse;
-            gap: 8px;
-            padding: 16px;
-            background-color: var(--bg-cream);
-            border-radius: 16px;
-            border: 1px solid var(--rosy-pink);
-        }
-
-        .book-spine-btn {
-            width: 100%;
-            text-align: left;
-            padding: 12px 16px;
-            border-radius: 10px;
-            border: 1.5px solid var(--rosy-pink);
-            background-color: var(--blush-pink);
-            color: var(--espresso-brown);
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.88em;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-
-        .book-spine-btn:hover,
-        .book-spine-btn.is-active {
-            transform: translateX(4px);
-            border-color: var(--espresso-brown);
-        }
-
-        .bookmark-note {
-            background-color: var(--bg-cream);
-            border: 1.5px dashed var(--rosy-pink);
-            border-radius: 16px;
-            padding: 22px;
-        }
-
-        .bookmark-note h4 {
+        .world-tile h2 {
             margin: 0 0 8px 0;
-            font-size: 1.05em;
+            font-size: 1.2em;
             color: var(--espresso-brown);
         }
 
-        .bookmark-note p {
+        .world-tile p {
             margin: 0;
-            font-size: 0.9em;
+            font-size: 0.92em;
             color: var(--text-body);
-        }
-
-        .creative-split {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-        }
-
-        .photo-film-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-            margin-top: 12px;
-        }
-
-        .jar-card {
-            max-width: 660px;
-            margin: 0 auto;
-            background-color: var(--surface-white);
-            border: 1.5px solid var(--rosy-pink);
-            border-radius: 24px;
-            padding: 32px;
-            text-align: center;
-            box-shadow: 0 12px 30px var(--card-shadow);
-        }
-
-        .jar-note-display {
-            background-color: var(--bg-cream);
-            border: 1.5px dashed var(--rosy-pink);
-            border-radius: 16px;
-            padding: 20px 24px;
-            margin: 18px 0 22px;
-            font-size: 0.98em;
-            font-weight: 500;
-            color: var(--espresso-brown);
-        }
-
-        .jar-btn {
-            background-color: var(--espresso-brown);
-            color: var(--bg-cream);
-            border: none;
-            border-radius: 24px;
-            padding: 10px 22px;
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.88em;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.2s ease, opacity 0.2s ease;
-        }
-
-        .jar-btn:hover {
-            transform: translateY(-2px);
-            opacity: 0.92;
         }
 
         footer {
             background-color: var(--blush-pink);
             text-align: center;
-            padding: 28px;
+            padding: 26px;
             color: var(--espresso-brown);
             opacity: 0.88;
-            font-size: 0.9em;
+            font-size: 0.88em;
             border-top: 1px solid var(--rosy-pink);
-        }
-
-        @media (max-width: 900px) {
-            .snapshot-grid,
-            .favorites-shelf-grid,
-            .music-layout,
-            .book-stack-wrap,
-            .creative-split {
-                grid-template-columns: 1fr;
-            }
-            .palette-swatches {
-                grid-template-columns: repeat(2, 1fr);
-            }
+            transition: background-color 0.35s ease, border-color 0.35s ease;
         }
 
         @media (max-width: 768px) {
-            .world-title {
-                font-size: 4.8em;
+            .world-script-title {
+                font-size: 3.4em;
             }
-            .photo-film-grid {
+            .world-card {
+                padding: 34px 22px;
+            }
+            .world-content {
                 grid-template-columns: 1fr;
+                padding: 40px 20px 60px;
+            }
+            .marquee-bulb {
+                width: 9px;
+                height: 9px;
+                margin-left: -4.5px;
+                margin-top: -4.5px;
             }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .fireflies-layer,
-            .marquee-bulbs {
-                display: none;
+            .marquee-bulb,
+            .world-tile,
+            .back-link,
+            .theme-toggle {
+                transition: none !important;
             }
         }
     </style>
 </head>
 <body>
-    <div class="fireflies-layer" id="firefliesLayer" aria-hidden="true"></div>
-
     <header class="top-bar">
         <a href="index.html#about" class="back-link">&larr; Back to Portfolio</a>
         <div class="top-bar-right">
-            <a href="#top" class="brand-name">Ann Nicole M. Diamante</a>
+            <span class="brand-name">Ann Nicole M. Diamante</span>
             <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false">
                 <span id="themeIcon" aria-hidden="true">&#9790;</span>
                 <span id="themeLabel">Dark Mode</span>
@@ -669,200 +330,29 @@
         </div>
     </header>
 
-    <section id="top" class="world-hero">
-        <div class="world-hero-card">
-            <div class="marquee-bulbs" id="marqueeBulbs" aria-hidden="true"></div>
-            <div class="world-hero-content">
-                <span class="ribbon-badge">&#9752;&#65038; get to know me</span>
-                <p class="hero-eyebrow">A little peek into</p>
-                <h1 class="world-title">My World</h1>
+    <section class="world-hero">
+        <div class="marquee-frame" id="marqueeFrame">
+            <div class="marquee-bulbs-layer" id="marqueeBulbsLayer" aria-hidden="true"></div>
+            <div class="world-card">
+                <div class="world-pill"><span aria-hidden="true">&#9752;&#65038;</span> get to know me</div>
+                <p class="world-kicker">A Little Peek Into</p>
+                <h1 class="world-script-title">My World</h1>
                 <p class="world-subtitle">A quiet corner for my hobbies, music on repeat, and little side quests.</p>
             </div>
         </div>
     </section>
 
-    <section class="section-band bg-cream">
-        <div class="container">
-            <h2 class="section-heading">Little Snapshot</h2>
-            <div class="snapshot-grid">
-                <div class="personal-card">
-                    <span class="card-kicker">MBTI</span>
-                    <div class="mbti-showcase">
-                        <img src="infp-mbti.png" alt="Mediator INFP-T character" class="mbti-character-img">
-                        <h3 class="mbti-type-heading">INFP-T</h3>
-                        <p class="mbti-archetype">The Mediator</p>
-                    </div>
-                </div>
+    <main class="world-content">
+        <article class="world-tile">
+            <h2>Soft Aesthetics &amp; Visuals</h2>
+            <p>I love pastel palettes, stationery-inspired layouts, clean typography, and turning everyday ideas into something cozy and thoughtful.</p>
+        </article>
 
-                <div class="personal-card">
-                    <span class="card-kicker">Hometown</span>
-                    <div>
-                        <div class="placeholder-box">
-                            <strong>Hometown Photo Placeholder</strong>
-                            <span>[Your Hometown Name &amp; Photo]</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="personal-card">
-                    <span class="card-kicker">Favorite Colors</span>
-                    <div>
-                        <div class="placeholder-box" style="min-height: 82px;">
-                            <strong>Color Palette Placeholder</strong>
-                            <span>[Choose Your Favorite Shades]</span>
-                        </div>
-                        <div class="palette-swatches">
-                            <div class="swatch-chip">
-                                <div class="swatch-color" style="background: #ffe5f2;"></div>
-                                <span class="swatch-label">Color 1</span>
-                            </div>
-                            <div class="swatch-chip">
-                                <div class="swatch-color" style="background: #fef8ee;"></div>
-                                <span class="swatch-label">Color 2</span>
-                            </div>
-                            <div class="swatch-chip">
-                                <div class="swatch-color" style="background: #f9d0e3;"></div>
-                                <span class="swatch-label">Color 3</span>
-                            </div>
-                            <div class="swatch-chip">
-                                <div class="swatch-color" style="background: #d8c7eb;"></div>
-                                <span class="swatch-label">Color 4</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section-band bg-pink">
-        <div class="container">
-            <h2 class="section-heading">Favorites Shelf</h2>
-            <div class="favorites-shelf-grid">
-                <div class="shelf-item">
-                    <span class="card-kicker">Favorite 01</span>
-                    <h3>[Go-To Drink]</h3>
-                    <p>[Placeholder item]</p>
-                </div>
-                <div class="shelf-item">
-                    <span class="card-kicker">Favorite 02</span>
-                    <h3>[Comfort Watch]</h3>
-                    <p>[Placeholder item]</p>
-                </div>
-                <div class="shelf-item">
-                    <span class="card-kicker">Favorite 03</span>
-                    <h3>[Cozy Vibe]</h3>
-                    <p>[Placeholder item]</p>
-                </div>
-                <div class="shelf-item">
-                    <span class="card-kicker">Favorite 04</span>
-                    <h3>[Side Quest]</h3>
-                    <p>[Placeholder item]</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section-band bg-cream">
-        <div class="container">
-            <h2 class="section-heading">Music &amp; Music Journal</h2>
-            <div class="music-layout">
-                <div class="personal-card">
-                    <span class="card-kicker">Playable Spotify</span>
-                    <div class="placeholder-box" style="min-height: 220px;">
-                        <strong>Spotify Embed Placeholder</strong>
-                        <span>[Paste Spotify Playlist or Track Embed Here]</span>
-                    </div>
-                </div>
-
-                <div class="personal-card">
-                    <span class="card-kicker">Songs Close to My Heart</span>
-                    <div class="journal-entries">
-                        <div class="journal-entry">
-                            <h4>[Song Title 1 — Artist]</h4>
-                            <p>[Placeholder music journal note — why this song stays close to your heart.]</p>
-                        </div>
-                        <div class="journal-entry">
-                            <h4>[Song Title 2 — Artist]</h4>
-                            <p>[Placeholder music journal note — memory, mood, or lyric that stands out.]</p>
-                        </div>
-                        <div class="journal-entry">
-                            <h4>[Song Title 3 — Artist]</h4>
-                            <p>[Placeholder music journal note — late-night or everyday comfort track.]</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section-band bg-pink">
-        <div class="container">
-            <h2 class="section-heading">Favorite Reads Stack</h2>
-            <div class="book-stack-wrap">
-                <div class="book-stack" role="tablist" aria-label="Favorite books stack">
-                    <button type="button" class="book-spine-btn is-active" data-book-title="[Book Title 1 — Author]" data-book-note="[Placeholder thoughts or favorite line from Book 1.]">[Book Title 1 — Author]</button>
-                    <button type="button" class="book-spine-btn" data-book-title="[Book Title 2 — Author]" data-book-note="[Placeholder thoughts or favorite line from Book 2.]">[Book Title 2 — Author]</button>
-                    <button type="button" class="book-spine-btn" data-book-title="[Book Title 3 — Author]" data-book-note="[Placeholder thoughts or favorite line from Book 3.]">[Book Title 3 — Author]</button>
-                    <button type="button" class="book-spine-btn" data-book-title="[Book Title 4 — Author]" data-book-note="[Placeholder thoughts or favorite line from Book 4.]">[Book Title 4 — Author]</button>
-                </div>
-
-                <div class="bookmark-note">
-                    <span class="card-kicker">Bookmark Note</span>
-                    <h4 id="selectedBookTitle">[Book Title 1 — Author]</h4>
-                    <p id="selectedBookNote">[Placeholder thoughts or favorite line from Book 1.]</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section-band bg-cream">
-        <div class="container">
-            <h2 class="section-heading">Photography &amp; Drawings</h2>
-            <div class="creative-split">
-                <div class="personal-card">
-                    <span class="card-kicker">Photography</span>
-                    <p style="margin: 0;">[Creative photo layout placeholder — favorite shots to be added.]</p>
-                    <div class="photo-film-grid">
-                        <div class="placeholder-box">
-                            <strong>Photo Shot 01</strong>
-                            <span>[Placeholder]</span>
-                        </div>
-                        <div class="placeholder-box">
-                            <strong>Photo Shot 02</strong>
-                            <span>[Placeholder]</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="personal-card">
-                    <span class="card-kicker">Traditional Drawings</span>
-                    <p style="margin: 0;">[Traditional art placeholder — drawing photos to be added.]</p>
-                    <div class="photo-film-grid">
-                        <div class="placeholder-box">
-                            <strong>Drawing 01</strong>
-                            <span>[Placeholder]</span>
-                        </div>
-                        <div class="placeholder-box">
-                            <strong>Drawing 02</strong>
-                            <span>[Placeholder]</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section-band bg-pink">
-        <div class="container">
-            <h2 class="section-heading">Affirmations Jar</h2>
-            <div class="jar-card">
-                <span class="card-kicker">&#9752;&#65038; Keepsake Jar</span>
-                <div class="jar-note-display" id="affirmationText">[Placeholder affirmation note 1 — click below to pull another note.]</div>
-                <button type="button" class="jar-btn" id="pullAffirmationBtn">Pull a Note</button>
-            </div>
-        </div>
-    </section>
+        <article class="world-tile">
+            <h2>Learning &amp; Side Quests</h2>
+            <p>Stepping out of my comfort zone in IT—practicing HTML &amp; CSS, exploring UI prototypes in Figma, and building small creative projects.</p>
+        </article>
+    </main>
 
     <footer>
         &copy; 2026 Ann Nicole M. Diamante.
@@ -870,70 +360,6 @@
 
     <script>
         const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        // Soft glowing orbs around the hero card (shown in dark mode only)
-        (function initMarqueeBulbs() {
-            const container = document.getElementById('marqueeBulbs');
-            if (!container) return;
-
-            const topBottomCount = 15;
-            const sideCount = 5;
-            const points = [];
-
-            for (let i = 0; i <= topBottomCount; i++) {
-                const pct = (i / topBottomCount) * 100;
-                points.push({ left: `${pct}%`, top: '0%' });
-            }
-            for (let j = 1; j < sideCount; j++) {
-                const pct = (j / sideCount) * 100;
-                points.push({ left: '100%', top: `${pct}%` });
-            }
-            for (let i = topBottomCount; i >= 0; i--) {
-                const pct = (i / topBottomCount) * 100;
-                points.push({ left: `${pct}%`, top: '100%' });
-            }
-            for (let j = sideCount - 1; j >= 1; j--) {
-                const pct = (j / sideCount) * 100;
-                points.push({ left: '0%', top: `${pct}%` });
-            }
-
-            points.forEach((pt, idx) => {
-                const bulb = document.createElement('span');
-                bulb.className = 'marquee-bulb';
-                bulb.style.left = pt.left;
-                bulb.style.top = pt.top;
-                bulb.style.setProperty('--bulb-dur', `${4.4 + (idx % 4) * 0.65}s`);
-                bulb.style.setProperty('--bulb-delay', `${-(idx * 0.28)}s`);
-                container.appendChild(bulb);
-            });
-        })();
-
-        (function initFireflies() {
-            const layer = document.getElementById('firefliesLayer');
-            if (!layer || prefersReducedMotion) return;
-
-            const specs = [
-                { left: '10%', top: '20%', size: 6, dur: '15s', delay: '0s',  dx: '20px',  dy: '-24px', op: 0.65 },
-                { left: '84%', top: '25%', size: 6, dur: '17s', delay: '-3s', dx: '-20px', dy: '-26px', op: 0.6 },
-                { left: '18%', top: '65%', size: 5, dur: '18s', delay: '-6s', dx: '18px',  dy: '-22px', op: 0.55 },
-                { left: '78%', top: '72%', size: 5, dur: '16s', delay: '-8s', dx: '-16px', dy: '-20px', op: 0.55 }
-            ];
-
-            specs.forEach((s) => {
-                const dot = document.createElement('span');
-                dot.className = 'firefly';
-                dot.style.left = s.left;
-                dot.style.top = s.top;
-                dot.style.width = `${s.size}px`;
-                dot.style.height = `${s.size}px`;
-                dot.style.setProperty('--drift-duration', s.dur);
-                dot.style.setProperty('--drift-delay', s.delay);
-                dot.style.setProperty('--drift-x', s.dx);
-                dot.style.setProperty('--drift-y', s.dy);
-                dot.style.setProperty('--peak-opacity', String(s.op));
-                layer.appendChild(dot);
-            });
-        })();
 
         (function initThemeToggle() {
             const toggleBtn = document.getElementById('themeToggle');
@@ -962,39 +388,61 @@
             });
         })();
 
-        (function initBookStack() {
-            const buttons = document.querySelectorAll('.book-spine-btn');
-            const titleEl = document.getElementById('selectedBookTitle');
-            const noteEl = document.getElementById('selectedBookNote');
-            if (!buttons.length || !titleEl || !noteEl) return;
+        (function initSoftMarqueeBulbs() {
+            const frame = document.getElementById('marqueeFrame');
+            const layer = document.getElementById('marqueeBulbsLayer');
+            if (!frame || !layer) return;
 
-            buttons.forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    buttons.forEach((b) => b.classList.remove('is-active'));
-                    btn.classList.add('is-active');
-                    titleEl.textContent = btn.getAttribute('data-book-title') || '';
-                    noteEl.textContent = btn.getAttribute('data-book-note') || '';
+            let bulbs = [];
+
+            function placeBulbs() {
+                layer.innerHTML = '';
+                bulbs = [];
+
+                const width = frame.clientWidth;
+                const height = frame.clientHeight;
+                if (!width || !height) return;
+
+                const inset = 14;
+                const spacing = 36;
+                const coords = [];
+
+                const topCount = Math.max(2, Math.round((width - inset * 2) / spacing));
+                for (let i = 0; i <= topCount; i++) {
+                    const x = inset + ((width - inset * 2) * i) / topCount;
+                    coords.push({ x, y: inset });
+                    coords.push({ x, y: height - inset });
+                }
+
+                const sideCount = Math.max(2, Math.round((height - inset * 2) / spacing));
+                for (let j = 1; j < sideCount; j++) {
+                    const y = inset + ((height - inset * 2) * j) / sideCount;
+                    coords.push({ x: inset, y });
+                    coords.push({ x: width - inset, y });
+                }
+
+                coords.forEach((pt) => {
+                    const bulb = document.createElement('span');
+                    bulb.className = 'marquee-bulb';
+                    bulb.style.left = `${pt.x}px`;
+                    bulb.style.top = `${pt.y}px`;
+                    layer.appendChild(bulb);
+                    bulbs.push(bulb);
                 });
-            });
-        })();
+            }
 
-        (function initAffirmationsJar() {
-            const pullBtn = document.getElementById('pullAffirmationBtn');
-            const textEl = document.getElementById('affirmationText');
-            if (!pullBtn || !textEl) return;
+            placeBulbs();
+            window.addEventListener('resize', placeBulbs);
 
-            const notes = [
-                '[Placeholder affirmation note 1 — click below to pull another note.]',
-                '[Placeholder affirmation note 2 — add your own quote or reminder.]',
-                '[Placeholder affirmation note 3 — add a favorite lyric or thought.]',
-                '[Placeholder affirmation note 4 — add a gentle note to self.]'
-            ];
-
-            let idx = 0;
-            pullBtn.addEventListener('click', () => {
-                idx = (idx + 1) % notes.length;
-                textEl.textContent = notes[idx];
-            });
+            if (!prefersReducedMotion) {
+                setInterval(() => {
+                    if (!bulbs.length || document.hidden) return;
+                    bulbs.forEach((b) => {
+                        const softOn = Math.random() > 0.45;
+                        b.classList.toggle('is-soft-glow', softOn);
+                    });
+                }, 1100);
+            }
         })();
     </script>
 </body>
