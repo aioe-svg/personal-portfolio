@@ -705,14 +705,19 @@
             box-shadow: 0 6px 14px var(--shadow-tint);
         }
 
-        .spotify-placeholder {
+        .spotify-embed-wrap {
             background: var(--soft-panel);
-            border: 1.5px dashed var(--border-pink);
+            border: 1px solid var(--border-pink);
             border-radius: 16px;
-            padding: 28px 20px;
-            text-align: center;
+            padding: 12px;
             margin-bottom: 22px;
-            font-size: 0.92rem;
+            overflow: hidden;
+        }
+
+        .spotify-embed-wrap iframe {
+            display: block;
+            width: 100%;
+            border-radius: 12px;
         }
 
         .media-grid {
@@ -979,9 +984,8 @@
         <section id="music">
             <h2 class="section-heading">My Playlists &amp; On-Repeats</h2>
             <div class="card">
-                <div class="spotify-placeholder">
-                    <strong>placeholder placeholder placeholder</strong><br>
-                    placeholder placeholder placeholder
+                <div class="spotify-embed-wrap">
+                    <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/1MMP0x9QUiEjJ0uzbAdFei?utm_source=generator&si=47fcb7bf3f6c4175" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                 </div>
 
                 <div class="two-col">
