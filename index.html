@@ -452,15 +452,27 @@
             transform: translateX(-50%) rotate(1deg) translateY(-1px);
         }
 
-        .profile-photo-clip {
+        .profile-photo-btn {
             position: relative;
             z-index: 2;
             width: 100%;
             height: 100%;
+            padding: 0;
             border-radius: 9px;
             border: 1px solid var(--rosy-pink);
             overflow: hidden;
             background-color: var(--bg-cream);
+            cursor: pointer;
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .profile-photo-btn:hover,
+        .profile-photo-btn:focus-visible {
+            border-color: var(--espresso-brown);
+            box-shadow: 0 4px 12px var(--card-shadow-hover);
+            outline: none;
         }
 
         .profile-photo-img {
@@ -468,9 +480,94 @@
             height: 100%;
             object-fit: cover;
             object-position: center;
-            transform: scale(1.05) translateX(2.5%);
-            transform-origin: 36% 42%;
             display: block;
+            transition: transform 0.28s ease;
+        }
+
+        .profile-photo-btn:hover .profile-photo-img {
+            transform: scale(1.04);
+        }
+
+        .profile-photo-badge {
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--topbar-bg);
+            color: var(--espresso-brown);
+            border: 1px solid var(--rosy-pink);
+            font-size: 0.62em;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+            padding: 1px 7px;
+            border-radius: 10px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .profile-photo-btn:hover .profile-photo-badge,
+        .profile-photo-btn:focus-visible .profile-photo-badge {
+            opacity: 1;
+        }
+
+        .lightbox-modal {
+            position: fixed;
+            inset: 0;
+            background-color: var(--overlay-bg);
+            backdrop-filter: blur(5px);
+            z-index: 1100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            box-sizing: border-box;
+        }
+
+        .lightbox-modal.is-open {
+            display: flex;
+        }
+
+        .lightbox-dialog {
+            position: relative;
+            max-width: min(92vw, 680px);
+            max-height: 88vh;
+            background-color: var(--surface-white);
+            border: 2px solid var(--rosy-pink);
+            border-radius: 22px;
+            padding: 16px;
+            box-shadow: 0 24px 60px var(--book-shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            box-sizing: border-box;
+        }
+
+        .lightbox-top-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .lightbox-caption {
+            margin: 0;
+            font-size: 0.85em;
+            font-weight: 500;
+            color: var(--espresso-brown);
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: calc(88vh - 84px);
+            width: auto;
+            height: auto;
+            border-radius: 14px;
+            display: block;
+            object-fit: contain;
         }
 
         .profile-name-block {
@@ -1692,9 +1789,10 @@
                                         <rect x="25.2" y="11.2" width="5.6" height="6.8" rx="2.4" fill="#f3bad5" stroke="#9e6d84" stroke-width="0.9"/>
                                     </svg>
                                 </span>
-                                <div class="profile-photo-clip">
+                                <button type="button" class="profile-photo-btn" id="photoLightboxTrigger" aria-label="View full photo of Ann Nicole M. Diamante">
                                     <img src="nicole-photo.jpg" alt="Ann Nicole M. Diamante" class="profile-photo-img">
-                                </div>
+                                    <span class="profile-photo-badge">full photo</span>
+                                </button>
                             </div>
 
                             <div class="profile-name-block">
@@ -1773,6 +1871,16 @@
             </div>
         </div>
     </section>
+
+    <div class="lightbox-modal" id="photoLightboxModal" role="dialog" aria-modal="true" aria-label="Full photo preview">
+        <div class="lightbox-dialog">
+            <div class="lightbox-top-row">
+                <p class="lightbox-caption">Ann Nicole M. Diamante</p>
+                <button type="button" class="modal-close-btn" id="photoLightboxClose" aria-label="Close full photo preview">&times;</button>
+            </div>
+            <img src="nicole-photo.jpg" alt="Ann Nicole M. Diamante full photo" class="lightbox-img">
+        </div>
+    </div>
 
     <section id="projects" class="section-band bg-pink">
         <div class="container">
@@ -1965,6 +2073,37 @@
 
     <script>
         const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Full photo lightbox modal
+        (function initPhotoLightbox() {
+            const trigger = document.getElementById('photoLightboxTrigger');
+            const lightbox = document.getElementById('photoLightboxModal');
+            const closeBtn = document.getElementById('photoLightboxClose');
+            if (!trigger || !lightbox || !closeBtn) return;
+
+            function openLightbox() {
+                lightbox.classList.add('is-open');
+                document.body.style.overflow = 'hidden';
+                closeBtn.focus();
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove('is-open');
+                document.body.style.overflow = '';
+                trigger.focus();
+            }
+
+            trigger.addEventListener('click', openLightbox);
+            closeBtn.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+                    closeLightbox();
+                }
+            });
+        })();
 
         // Subtle interactive fireflies in dark mode
         (function initFireflies() {
