@@ -28,16 +28,16 @@
         }
 
         body.dark-mode {
-            --bg-cream: #151221;
-            --blush-pink: #221c35;
-            --rosy-pink: #3a2d4c;
-            --espresso-brown: #f6e7ee;
-            --text-body: #d8c6d0;
-            --card-bg: #1d182d;
-            --soft-panel: #251f38;
-            --border-pink: #4a385c;
-            --shadow-tint: rgba(0, 0, 0, 0.32);
-            --stage-bg: #2a233f;
+            --bg-cream: #3a314e;
+            --blush-pink: #312844;
+            --rosy-pink: #5b4875;
+            --espresso-brown: #f8e9f1;
+            --text-body: #e7d8e4;
+            --card-bg: #473c5e;
+            --soft-panel: #52456b;
+            --border-pink: #6c5787;
+            --shadow-tint: rgba(24, 18, 38, 0.22);
+            --stage-bg: #3f3554;
         }
 
         * {
@@ -72,7 +72,7 @@
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(255, 244, 198, 0.95) 0%, rgba(255, 212, 134, 0.55) 55%, rgba(255, 198, 128, 0) 100%);
+            background: radial-gradient(circle, rgba(255, 246, 206, 0.95) 0%, rgba(255, 214, 138, 0.55) 55%, rgba(255, 198, 128, 0) 100%);
             box-shadow: 0 0 10px rgba(255, 218, 145, 0.45), 0 0 22px rgba(255, 198, 138, 0.22);
             pointer-events: auto;
             cursor: pointer;
@@ -200,10 +200,10 @@
         body.dark-mode .hero-wrapper {
             background-image: repeating-linear-gradient(
                 90deg,
-                #221c35 0px,
-                #221c35 24px,
-                #28213e 24px,
-                #28213e 48px
+                #312844 0px,
+                #312844 24px,
+                #382e4d 24px,
+                #382e4d 48px
             );
         }
 
@@ -304,13 +304,13 @@
         }
 
         body.dark-mode .hero-ribbon {
-            background: #4b355e;
-            color: #f8e9f1;
+            background: #654f80;
+            color: #fdf5f9;
         }
 
         body.dark-mode .hero-ribbon::before,
         body.dark-mode .hero-ribbon::after {
-            background: #3a284a;
+            background: #513e69;
         }
 
         .hero-kicker {
@@ -371,7 +371,7 @@
             border: 1px solid var(--border-pink);
             border-radius: 20px;
             padding: 26px;
-            box-shadow: 0 10px 26px var(--shadow-tint);
+            box-shadow: 0 10px 30px var(--shadow-tint);
         }
 
         .card-title {
@@ -379,6 +379,15 @@
             font-size: 1.18rem;
             font-weight: 700;
             color: var(--espresso-brown);
+        }
+
+        .subtle-label {
+            margin: 0 0 10px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            color: var(--text-body);
+            opacity: 0.82;
         }
 
         .two-col {
@@ -393,7 +402,7 @@
             flex-direction: column;
             align-items: center;
             text-align: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .mbti-avatar {
@@ -413,6 +422,14 @@
             font-size: 1.05rem;
             padding: 6px 18px;
             border-radius: 999px;
+        }
+
+        .mbti-desc {
+            margin: 2px 0 0;
+            font-size: 0.9rem;
+            line-height: 1.65;
+            text-align: justify;
+            color: var(--text-body);
         }
 
         .facts-list {
@@ -448,7 +465,7 @@
             border-radius: 12px;
             padding: 14px 8px;
             text-align: center;
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             font-weight: 600;
             border: 1px solid var(--border-pink);
             background: var(--soft-panel);
@@ -658,11 +675,7 @@
         .stacked-book:nth-child(3) {
             width: 90%;
             transform: translateX(-3px);
-            background: #f8eed4;
-        }
-
-        body.dark-mode .stacked-book:nth-child(3) {
-            background: #2a233f;
+            background: var(--stage-bg);
         }
 
         .stacked-book:hover {
@@ -844,39 +857,43 @@
             <h2 class="section-heading">Little Details About Me</h2>
             <div class="two-col">
                 <div class="card mbti-card">
+                    <p class="subtle-label">my mbti</p>
                     <img src="infp-mbti.png" alt="Mediator INFP-T illustration" class="mbti-avatar">
                     <span class="mbti-badge">Mediator (INFP-T)</span>
+                    <p class="mbti-desc">
+                        INFPs are thoughtful, empathetic, and imaginative souls guided by personal values and quiet creativity. As an INFP-T, I tend to reflect deeply, notice small emotional nuances, and care about bringing warmth, sincerity, and meaning into the things I create.
+                    </p>
                 </div>
 
                 <div class="card">
-                    <h3 class="card-title">Snapshot &amp; Favorite Color Palette</h3>
                     <div class="facts-list">
                         <div class="fact-item">
                             <span class="fact-label">Hometown</span>
-                            <span>Hometown Placeholder</span>
+                            <span>Oslob, Cebu</span>
                         </div>
                         <div class="fact-item">
                             <span class="fact-label">Birth Year</span>
-                            <span>Birth Year Placeholder</span>
+                            <span>2006</span>
                         </div>
                         <div class="fact-item">
                             <span class="fact-label">Zodiac</span>
-                            <span>Zodiac Placeholder</span>
+                            <span>Taurus</span>
                         </div>
                     </div>
 
+                    <p class="subtle-label">my favorite colors</p>
                     <div class="palette-row">
                         <div class="swatch">
-                            <div class="swatch-circle" style="background: #ffe5f2;"></div>
-                            Color 1
+                            <div class="swatch-circle" style="background: #f9b8d4;"></div>
+                            Pink
                         </div>
                         <div class="swatch">
-                            <div class="swatch-circle" style="background: #fef8ee;"></div>
-                            Color 2
+                            <div class="swatch-circle" style="background: #b7cfb7;"></div>
+                            Sage Green
                         </div>
                         <div class="swatch">
-                            <div class="swatch-circle" style="background: #3c2115;"></div>
-                            Color 3
+                            <div class="swatch-circle" style="background: #f7e28b;"></div>
+                            Yellow
                         </div>
                     </div>
                 </div>
@@ -893,16 +910,16 @@
                         <button type="button" class="carousel-arrow prev" aria-label="Previous favorite">‹</button>
 
                         <div class="carousel-slide active">
-                            <div class="slide-media-box">Favorite Item 1 Image Placeholder</div>
-                            <p class="slide-caption">Favorite Item 1 — add caption here.</p>
+                            <div class="slide-media-box">placeholder placeholder placeholder</div>
+                            <p class="slide-caption">placeholder placeholder placeholder</p>
                         </div>
                         <div class="carousel-slide">
-                            <div class="slide-media-box">Favorite Item 2 Image Placeholder</div>
-                            <p class="slide-caption">Favorite Item 2 — add caption here.</p>
+                            <div class="slide-media-box">placeholder placeholder placeholder</div>
+                            <p class="slide-caption">placeholder placeholder placeholder</p>
                         </div>
                         <div class="carousel-slide">
-                            <div class="slide-media-box">Favorite Item 3 Image Placeholder</div>
-                            <p class="slide-caption">Favorite Item 3 — add caption here.</p>
+                            <div class="slide-media-box">placeholder placeholder placeholder</div>
+                            <p class="slide-caption">placeholder placeholder placeholder</p>
                         </div>
 
                         <button type="button" class="carousel-arrow next" aria-label="Next favorite">›</button>
@@ -918,16 +935,16 @@
 
                         <div class="carousel-slide active">
                             <div class="poster-trio">
-                                <div class="poster-slot"><strong>Title 1</strong><span>Poster Placeholder</span></div>
-                                <div class="poster-slot"><strong>Title 2</strong><span>Poster Placeholder</span></div>
-                                <div class="poster-slot"><strong>Title 3</strong><span>Poster Placeholder</span></div>
+                                <div class="poster-slot"><strong>placeholder</strong><span>placeholder placeholder placeholder</span></div>
+                                <div class="poster-slot"><strong>placeholder</strong><span>placeholder placeholder placeholder</span></div>
+                                <div class="poster-slot"><strong>placeholder</strong><span>placeholder placeholder placeholder</span></div>
                             </div>
                         </div>
                         <div class="carousel-slide">
                             <div class="poster-trio">
-                                <div class="poster-slot"><strong>Title 4</strong><span>Poster Placeholder</span></div>
-                                <div class="poster-slot"><strong>Title 5</strong><span>Poster Placeholder</span></div>
-                                <div class="poster-slot"><strong>Title 6</strong><span>Poster Placeholder</span></div>
+                                <div class="poster-slot"><strong>placeholder</strong><span>placeholder placeholder placeholder</span></div>
+                                <div class="poster-slot"><strong>placeholder</strong><span>placeholder placeholder placeholder</span></div>
+                                <div class="poster-slot"><strong>placeholder</strong><span>placeholder placeholder placeholder</span></div>
                             </div>
                         </div>
 
@@ -942,16 +959,16 @@
                 <div class="bookshelf-stack-wrapper">
                     <div class="book-stack">
                         <div class="stacked-book">
-                            <span class="book-spine-title">Book Title Placeholder 01</span>
-                            <span class="book-spine-author">Author 01</span>
+                            <span class="book-spine-title">placeholder placeholder placeholder</span>
+                            <span class="book-spine-author">placeholder</span>
                         </div>
                         <div class="stacked-book">
-                            <span class="book-spine-title">Book Title Placeholder 02</span>
-                            <span class="book-spine-author">Author 02</span>
+                            <span class="book-spine-title">placeholder placeholder placeholder</span>
+                            <span class="book-spine-author">placeholder</span>
                         </div>
                         <div class="stacked-book">
-                            <span class="book-spine-title">Book Title Placeholder 03</span>
-                            <span class="book-spine-author">Author 03</span>
+                            <span class="book-spine-title">placeholder placeholder placeholder</span>
+                            <span class="book-spine-author">placeholder</span>
                         </div>
                     </div>
                     <div class="shelf-plank" aria-hidden="true"></div>
@@ -963,8 +980,8 @@
             <h2 class="section-heading">My Playlists &amp; On-Repeats</h2>
             <div class="card">
                 <div class="spotify-placeholder">
-                    <strong>Playable Spotify Embed Placeholder</strong><br>
-                    Paste your Spotify playlist or track <code>&lt;iframe&gt;</code> embed right here.
+                    <strong>placeholder placeholder placeholder</strong><br>
+                    placeholder placeholder placeholder
                 </div>
 
                 <div class="two-col">
@@ -972,16 +989,16 @@
                         <h3 class="card-title">Top Songs</h3>
                         <div class="media-grid">
                             <a href="#" class="track-card">
-                                <div class="cover-box">Song Cover 1</div>
-                                <strong>Song Title 1</strong>
+                                <div class="cover-box">placeholder placeholder placeholder</div>
+                                <strong>placeholder</strong>
                             </a>
                             <a href="#" class="track-card">
-                                <div class="cover-box">Song Cover 2</div>
-                                <strong>Song Title 2</strong>
+                                <div class="cover-box">placeholder placeholder placeholder</div>
+                                <strong>placeholder</strong>
                             </a>
                             <a href="#" class="track-card">
-                                <div class="cover-box">Song Cover 3</div>
-                                <strong>Song Title 3</strong>
+                                <div class="cover-box">placeholder placeholder placeholder</div>
+                                <strong>placeholder</strong>
                             </a>
                         </div>
                     </div>
@@ -990,16 +1007,16 @@
                         <h3 class="card-title">Top Albums</h3>
                         <div class="media-grid">
                             <a href="#" class="track-card">
-                                <div class="cover-box">Album Cover 1</div>
-                                <strong>Album Title 1</strong>
+                                <div class="cover-box">placeholder placeholder placeholder</div>
+                                <strong>placeholder</strong>
                             </a>
                             <a href="#" class="track-card">
-                                <div class="cover-box">Album Cover 2</div>
-                                <strong>Album Title 2</strong>
+                                <div class="cover-box">placeholder placeholder placeholder</div>
+                                <strong>placeholder</strong>
                             </a>
                             <a href="#" class="track-card">
-                                <div class="cover-box">Album Cover 3</div>
-                                <strong>Album Title 3</strong>
+                                <div class="cover-box">placeholder placeholder placeholder</div>
+                                <strong>placeholder</strong>
                             </a>
                         </div>
                     </div>
@@ -1017,16 +1034,16 @@
                         <button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button>
 
                         <div class="carousel-slide active">
-                            <div class="slide-media-box">Photo Placeholder 1</div>
-                            <p class="slide-caption">Candid shot or sky view caption placeholder 1.</p>
+                            <div class="slide-media-box">placeholder placeholder placeholder</div>
+                            <p class="slide-caption">placeholder placeholder placeholder</p>
                         </div>
                         <div class="carousel-slide">
-                            <div class="slide-media-box">Photo Placeholder 2</div>
-                            <p class="slide-caption">Candid shot or sky view caption placeholder 2.</p>
+                            <div class="slide-media-box">placeholder placeholder placeholder</div>
+                            <p class="slide-caption">placeholder placeholder placeholder</p>
                         </div>
                         <div class="carousel-slide">
-                            <div class="slide-media-box">Photo Placeholder 3</div>
-                            <p class="slide-caption">Candid shot or sky view caption placeholder 3.</p>
+                            <div class="slide-media-box">placeholder placeholder placeholder</div>
+                            <p class="slide-caption">placeholder placeholder placeholder</p>
                         </div>
 
                         <button type="button" class="carousel-arrow next" aria-label="Next photo">›</button>
@@ -1041,16 +1058,16 @@
                         <button type="button" class="carousel-arrow prev" aria-label="Previous artwork">‹</button>
 
                         <div class="carousel-slide active">
-                            <div class="slide-media-box">Artwork Placeholder 1</div>
-                            <p class="slide-caption">Artwork title &amp; medium placeholder 1.</p>
+                            <div class="slide-media-box">placeholder placeholder placeholder</div>
+                            <p class="slide-caption">placeholder placeholder placeholder</p>
                         </div>
                         <div class="carousel-slide">
-                            <div class="slide-media-box">Artwork Placeholder 2</div>
-                            <p class="slide-caption">Artwork title &amp; medium placeholder 2.</p>
+                            <div class="slide-media-box">placeholder placeholder placeholder</div>
+                            <p class="slide-caption">placeholder placeholder placeholder</p>
                         </div>
                         <div class="carousel-slide">
-                            <div class="slide-media-box">Artwork Placeholder 3</div>
-                            <p class="slide-caption">Artwork title &amp; medium placeholder 3.</p>
+                            <div class="slide-media-box">placeholder placeholder placeholder</div>
+                            <p class="slide-caption">placeholder placeholder placeholder</p>
                         </div>
 
                         <button type="button" class="carousel-arrow next" aria-label="Next artwork">›</button>
@@ -1066,17 +1083,17 @@
                 <div class="card">
                     <h3 class="card-title">Things I Love Doing</h3>
                     <div class="hobby-pills">
-                        <span class="hobby-pill">Hobby Placeholder 1</span>
-                        <span class="hobby-pill">Hobby Placeholder 2</span>
-                        <span class="hobby-pill">Hobby Placeholder 3</span>
-                        <span class="hobby-pill">Hobby Placeholder 4</span>
+                        <span class="hobby-pill">placeholder placeholder placeholder</span>
+                        <span class="hobby-pill">placeholder placeholder placeholder</span>
+                        <span class="hobby-pill">placeholder placeholder placeholder</span>
+                        <span class="hobby-pill">placeholder placeholder placeholder</span>
                     </div>
                 </div>
 
                 <div class="card jar-card">
                     <h3 class="card-title">Affirmations Jar</h3>
                     <div class="affirmation-note" id="affirmationText">
-                        "Take things one gentle step at a time—you are growing even on quiet days."
+                        placeholder placeholder placeholder
                     </div>
                     <button type="button" class="jar-btn" id="pullNoteBtn">Pull Another Note</button>
                 </div>
@@ -1214,10 +1231,10 @@
         });
 
         const notes = [
-            '"Take things one gentle step at a time—you are growing even on quiet days."',
-            '"Your creativity does not need to rush to be meaningful."',
-            '"Small progress is still real progress."',
-            '"Make room for the little things that make you smile today."'
+            'placeholder placeholder placeholder',
+            'Lorem ipsum dolor sit amet',
+            'consectetur adipiscing elit',
+            'sed do eiusmod tempor incididunt'
         ];
         let noteIndex = 0;
         const affirmationText = document.getElementById('affirmationText');
