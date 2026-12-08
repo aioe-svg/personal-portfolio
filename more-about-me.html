@@ -23,9 +23,14 @@
             --card-shadow: rgba(60, 33, 21, 0.08);
             --card-shadow-hover: rgba(60, 33, 21, 0.14);
             --stripe-color: rgba(249, 208, 227, 0.28);
-            --bulb-core: rgba(255, 245, 208, 0.9);
-            --bulb-mid: rgba(255, 214, 138, 0.52);
-            --bulb-glow: rgba(255, 198, 136, 0.24);
+            --ribbon-bg: #f8cde2;
+            --ribbon-border: #d99bb8;
+            --ribbon-stitch: rgba(90, 48, 68, 0.45);
+            --bulb-core: rgba(255, 246, 210, 0.92);
+            --bulb-mid: rgba(255, 216, 142, 0.52);
+            --bulb-glow: rgba(255, 198, 136, 0.25);
+            --firefly-color: #fff6cf;
+            --firefly-glow: rgba(255, 224, 150, 0.85);
         }
 
         html.dark-mode {
@@ -39,9 +44,14 @@
             --card-shadow: rgba(15, 11, 24, 0.28);
             --card-shadow-hover: rgba(15, 11, 24, 0.4);
             --stripe-color: rgba(106, 88, 122, 0.26);
-            --bulb-core: rgba(255, 244, 202, 0.88);
-            --bulb-mid: rgba(255, 212, 134, 0.5);
-            --bulb-glow: rgba(255, 196, 132, 0.28);
+            --ribbon-bg: #6b4f74;
+            --ribbon-border: #9a79a5;
+            --ribbon-stitch: rgba(246, 231, 239, 0.45);
+            --bulb-core: rgba(255, 245, 206, 0.9);
+            --bulb-mid: rgba(255, 214, 138, 0.5);
+            --bulb-glow: rgba(255, 196, 132, 0.26);
+            --firefly-color: #fff3bd;
+            --firefly-glow: rgba(255, 214, 130, 0.92);
         }
 
         html {
@@ -57,6 +67,74 @@
             line-height: 1.7;
             overflow-x: hidden;
             transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        /* Interactive flying fireflies across the whole page in dark mode */
+        .fireflies-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 60;
+            overflow: hidden;
+        }
+
+        html:not(.dark-mode) .fireflies-layer {
+            display: none;
+        }
+
+        .firefly {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--firefly-color) 0%, var(--firefly-glow) 45%, rgba(255, 224, 150, 0) 75%);
+            box-shadow: 0 0 10px var(--firefly-glow), 0 0 18px rgba(255, 205, 230, 0.35);
+            opacity: 0;
+            pointer-events: auto;
+            cursor: pointer;
+            will-change: transform, opacity;
+            animation: fireflyDrift var(--drift-duration, 14s) ease-in-out var(--drift-delay, 0s) infinite;
+        }
+
+        .firefly.is-touched {
+            animation: fireflyPulse 0.75s ease-out forwards;
+        }
+
+        @keyframes fireflyDrift {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 12px, 0) scale(0.75);
+            }
+            20% {
+                opacity: var(--peak-opacity, 0.65);
+            }
+            50% {
+                opacity: calc(var(--peak-opacity, 0.65) * 0.45);
+                transform: translate3d(var(--drift-x, 18px), calc(var(--drift-y, -24px) * 0.5), 0) scale(1.08);
+            }
+            80% {
+                opacity: var(--peak-opacity, 0.65);
+            }
+            100% {
+                opacity: 0;
+                transform: translate3d(calc(var(--drift-x, 18px) * -0.45), var(--drift-y, -24px), 0) scale(0.8);
+            }
+        }
+
+        @keyframes fireflyPulse {
+            0% {
+                opacity: 0.95;
+                transform: scale(1);
+                box-shadow: 0 0 14px var(--firefly-glow), 0 0 24px rgba(255, 224, 150, 0.75);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.75);
+                box-shadow: 0 0 20px var(--firefly-glow), 0 0 36px rgba(255, 205, 230, 0.85);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.85);
+                box-shadow: 0 0 8px var(--firefly-glow);
+            }
         }
 
         .top-bar {
@@ -141,7 +219,7 @@
                 transparent 20px,
                 transparent 46px
             );
-            padding: 76px 24px 86px;
+            padding: 76px 24px 80px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -151,16 +229,32 @@
         .marquee-frame {
             position: relative;
             width: 100%;
-            max-width: 720px;
-            padding: 34px;
-            box-sizing: border-box;
+            max-width: 680px;
+            border-radius: 26px;
         }
 
+        .world-card {
+            position: relative;
+            z-index: 2;
+            background-color: var(--surface-white);
+            border: 1.5px solid var(--rosy-pink);
+            border-radius: 26px;
+            padding: 44px 36px 46px;
+            text-align: center;
+            box-shadow: 0 16px 40px var(--card-shadow);
+            transition: background-color 0.35s ease, border-color 0.35s ease;
+        }
+
+        /* Marquee bulbs only appear in dark mode */
         .marquee-bulbs-layer {
             position: absolute;
             inset: 0;
             pointer-events: none;
-            z-index: 1;
+            z-index: 3;
+        }
+
+        html:not(.dark-mode) .marquee-bulbs-layer {
+            display: none;
         }
 
         .marquee-bulb {
@@ -185,36 +279,85 @@
 
         .marquee-bulb.is-soft-glow {
             opacity: 0.92;
-            transform: scale(1.12);
+            transform: scale(1.1);
             box-shadow:
                 0 0 11px var(--bulb-glow),
                 0 0 22px var(--bulb-glow);
         }
 
-        .world-card {
+        /* Stitched ribbon badge overlapping the top edge */
+        .ribbon-badge-wrap {
             position: relative;
-            z-index: 2;
-            background-color: var(--surface-white);
-            border: 1.5px solid var(--rosy-pink);
-            border-radius: 26px;
-            padding: 46px 36px;
-            text-align: center;
-            box-shadow: 0 16px 40px var(--card-shadow);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: -60px;
+            margin-bottom: 16px;
+            padding: 0 18px;
+            z-index: 4;
+        }
+
+        .ribbon-tail {
+            width: 14px;
+            height: 30px;
+            background-color: var(--ribbon-bg);
+            border-top: 1.2px solid var(--ribbon-border);
+            border-bottom: 1.2px solid var(--ribbon-border);
+            position: relative;
+            flex-shrink: 0;
+            transform: translateY(3px);
+            box-shadow: 0 3px 8px rgba(60, 33, 21, 0.08);
             transition: background-color 0.35s ease, border-color 0.35s ease;
         }
 
-        .world-pill {
+        .ribbon-tail-left {
+            border-left: 1.2px solid var(--ribbon-border);
+            margin-right: -3px;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 34% 50%);
+        }
+
+        .ribbon-tail-right {
+            border-right: 1.2px solid var(--ribbon-border);
+            margin-left: -3px;
+            clip-path: polygon(0 0, 100% 0, 66% 50%, 100% 100%, 0 100%);
+        }
+
+        .ribbon-center {
+            position: relative;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            background-color: var(--blush-pink);
+            gap: 7px;
+            background-color: var(--ribbon-bg);
             color: var(--espresso-brown);
-            border: 1px solid var(--rosy-pink);
-            border-radius: 20px;
-            padding: 5px 15px;
+            border: 1.2px solid var(--ribbon-border);
+            border-radius: 6px;
+            padding: 6px 16px;
             font-size: 0.8em;
             font-weight: 600;
-            margin-bottom: 14px;
+            letter-spacing: 0.2px;
+            box-shadow: 0 4px 10px rgba(60, 33, 21, 0.1);
+            transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+        }
+
+        .ribbon-center::before {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            border: 1px dashed var(--ribbon-stitch);
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        .ribbon-clover {
+            position: relative;
+            z-index: 1;
+            font-size: 0.95em;
+            line-height: 1;
+        }
+
+        .ribbon-label {
+            position: relative;
+            z-index: 1;
         }
 
         .world-kicker {
@@ -243,13 +386,44 @@
             color: var(--text-body);
         }
 
-        .world-content {
-            max-width: 920px;
+        .world-section {
+            position: relative;
+            padding: 64px 24px;
+            transition: background-color 0.35s ease;
+        }
+
+        .section-cream {
+            background-color: var(--bg-cream);
+        }
+
+        .section-pink {
+            background-color: var(--blush-pink);
+        }
+
+        .world-container {
+            max-width: 960px;
             margin: 0 auto;
-            padding: 54px 24px 74px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-heading {
+            margin: 0 0 24px 0;
+            font-size: 1.5em;
+            color: var(--espresso-brown);
+            text-align: center;
+        }
+
+        .world-grid-2 {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 24px;
+        }
+
+        .world-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
         }
 
         .world-tile {
@@ -266,9 +440,9 @@
             box-shadow: 0 14px 34px var(--card-shadow-hover);
         }
 
-        .world-tile h2 {
+        .world-tile h3 {
             margin: 0 0 8px 0;
-            font-size: 1.2em;
+            font-size: 1.15em;
             color: var(--espresso-brown);
         }
 
@@ -278,7 +452,26 @@
             color: var(--text-body);
         }
 
+        .pill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .soft-chip {
+            background-color: var(--blush-pink);
+            color: var(--espresso-brown);
+            border: 1px solid var(--rosy-pink);
+            font-size: 0.78em;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 16px;
+        }
+
         footer {
+            position: relative;
+            z-index: 2;
             background-color: var(--blush-pink);
             text-align: center;
             padding: 26px;
@@ -289,16 +482,24 @@
             transition: background-color 0.35s ease, border-color 0.35s ease;
         }
 
+        @media (max-width: 860px) {
+            .world-grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media (max-width: 768px) {
             .world-script-title {
                 font-size: 3.4em;
             }
             .world-card {
-                padding: 34px 22px;
+                padding: 36px 22px;
             }
-            .world-content {
+            .ribbon-badge-wrap {
+                margin-top: -52px;
+            }
+            .world-grid-2 {
                 grid-template-columns: 1fr;
-                padding: 40px 20px 60px;
             }
             .marquee-bulb {
                 width: 9px;
@@ -309,16 +510,23 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
+            .fireflies-layer {
+                display: none;
+            }
             .marquee-bulb,
             .world-tile,
             .back-link,
-            .theme-toggle {
+            .theme-toggle,
+            .ribbon-tail,
+            .ribbon-center {
                 transition: none !important;
             }
         }
     </style>
 </head>
 <body>
+    <div class="fireflies-layer" id="firefliesLayer" aria-hidden="true"></div>
+
     <header class="top-bar">
         <a href="index.html#about" class="back-link">&larr; Back to Portfolio</a>
         <div class="top-bar-right">
@@ -334,7 +542,14 @@
         <div class="marquee-frame" id="marqueeFrame">
             <div class="marquee-bulbs-layer" id="marqueeBulbsLayer" aria-hidden="true"></div>
             <div class="world-card">
-                <div class="world-pill"><span aria-hidden="true">&#9752;&#65038;</span> get to know me</div>
+                <div class="ribbon-badge-wrap">
+                    <span class="ribbon-tail ribbon-tail-left" aria-hidden="true"></span>
+                    <div class="ribbon-center">
+                        <span class="ribbon-clover" aria-hidden="true">&#9752;&#65038;</span>
+                        <span class="ribbon-label">get to know me</span>
+                    </div>
+                    <span class="ribbon-tail ribbon-tail-right" aria-hidden="true"></span>
+                </div>
                 <p class="world-kicker">A Little Peek Into</p>
                 <h1 class="world-script-title">My World</h1>
                 <p class="world-subtitle">A quiet corner for my hobbies, music on repeat, and little side quests.</p>
@@ -342,17 +557,54 @@
         </div>
     </section>
 
-    <main class="world-content">
-        <article class="world-tile">
-            <h2>Soft Aesthetics &amp; Visuals</h2>
-            <p>I love pastel palettes, stationery-inspired layouts, clean typography, and turning everyday ideas into something cozy and thoughtful.</p>
-        </article>
+    <section class="world-section section-cream">
+        <div class="world-container">
+            <h2 class="section-heading">Hobbies &amp; Creative Moods</h2>
+            <div class="world-grid-2">
+                <article class="world-tile">
+                    <h3>Soft Aesthetics &amp; Visuals</h3>
+                    <p>I love pastel palettes, stationery-inspired layouts, clean typography, and turning everyday ideas into something cozy and thoughtful.</p>
+                    <div class="pill-list">
+                        <span class="soft-chip">Pastel Palettes</span>
+                        <span class="soft-chip">Scrapbook &amp; Stationery</span>
+                        <span class="soft-chip">Slide Decks</span>
+                    </div>
+                </article>
 
-        <article class="world-tile">
-            <h2>Learning &amp; Side Quests</h2>
-            <p>Stepping out of my comfort zone in IT—practicing HTML &amp; CSS, exploring UI prototypes in Figma, and building small creative projects.</p>
-        </article>
-    </main>
+                <article class="world-tile">
+                    <h3>Learning &amp; Side Quests</h3>
+                    <p>Stepping out of my comfort zone in IT—practicing HTML &amp; CSS, exploring UI prototypes in Figma, and building small creative projects.</p>
+                    <div class="pill-list">
+                        <span class="soft-chip">HTML &amp; CSS</span>
+                        <span class="soft-chip">Figma UI</span>
+                        <span class="soft-chip">Small Experiments</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="world-section section-pink">
+        <div class="world-container">
+            <h2 class="section-heading">Little Corner Notes</h2>
+            <div class="world-grid-3">
+                <article class="world-tile">
+                    <h3>Music On Repeat</h3>
+                    <p>Calm, cozy tracks that keep my focus steady while designing layouts, organizing notes, or coding late at night.</p>
+                </article>
+
+                <article class="world-tile">
+                    <h3>Cozy Workspaces</h3>
+                    <p>Soft lighting, neat tabs, and small visual details that make studying and creating feel less stressful.</p>
+                </article>
+
+                <article class="world-tile">
+                    <h3>Growing Step by Step</h3>
+                    <p>Taking things one project at a time—learning from every draft and celebrating small creative wins.</p>
+                </article>
+            </div>
+        </div>
+    </section>
 
     <footer>
         &copy; 2026 Ann Nicole M. Diamante.
@@ -361,6 +613,50 @@
     <script>
         const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+        // Interactive flying fireflies across the whole page in dark mode
+        (function initFireflies() {
+            const layer = document.getElementById('firefliesLayer');
+            if (!layer || prefersReducedMotion) return;
+
+            const specs = [
+                { left: '8%',  top: '18%', size: 6, dur: '15s', delay: '0s',    dx: '22px',  dy: '-26px', op: 0.65 },
+                { left: '22%', top: '34%', size: 5, dur: '18s', delay: '-4s',   dx: '-18px', dy: '-22px', op: 0.55 },
+                { left: '78%', top: '22%', size: 7, dur: '16s', delay: '-2s',   dx: '-24px', dy: '-28px', op: 0.62 },
+                { left: '89%', top: '46%', size: 5, dur: '19s', delay: '-7s',   dx: '16px',  dy: '-20px', op: 0.52 },
+                { left: '14%', top: '62%', size: 6, dur: '17s', delay: '-5s',   dx: '20px',  dy: '-24px', op: 0.58 },
+                { left: '52%', top: '52%', size: 5, dur: '20s', delay: '-9s',   dx: '15px',  dy: '-18px', op: 0.45 },
+                { left: '72%', top: '74%', size: 6, dur: '16s', delay: '-3s',   dx: '-20px', dy: '-25px', op: 0.58 },
+                { left: '34%', top: '84%', size: 5, dur: '18s', delay: '-6s',   dx: '18px',  dy: '-22px', op: 0.5 }
+            ];
+
+            specs.forEach((s) => {
+                const dot = document.createElement('span');
+                dot.className = 'firefly';
+                dot.style.left = s.left;
+                dot.style.top = s.top;
+                dot.style.width = `${s.size}px`;
+                dot.style.height = `${s.size}px`;
+                dot.style.setProperty('--drift-duration', s.dur);
+                dot.style.setProperty('--drift-delay', s.delay);
+                dot.style.setProperty('--drift-x', s.dx);
+                dot.style.setProperty('--drift-y', s.dy);
+                dot.style.setProperty('--peak-opacity', String(s.op));
+
+                dot.addEventListener('pointerdown', (e) => {
+                    e.stopPropagation();
+                    dot.classList.remove('is-touched');
+                    void dot.offsetWidth;
+                    dot.classList.add('is-touched');
+                    setTimeout(() => {
+                        dot.classList.remove('is-touched');
+                    }, 780);
+                });
+
+                layer.appendChild(dot);
+            });
+        })();
+
+        // Soft twilight dark mode toggle
         (function initThemeToggle() {
             const toggleBtn = document.getElementById('themeToggle');
             const themeIcon = document.getElementById('themeIcon');
@@ -375,6 +671,9 @@
                 try {
                     localStorage.setItem('nicolePortfolioTheme', isDark ? 'dark' : 'light');
                 } catch (e) {}
+                if (isDark && typeof window.placeMarqueeBulbs === 'function') {
+                    window.placeMarqueeBulbs();
+                }
             }
 
             let savedDark = false;
@@ -388,6 +687,7 @@
             });
         })();
 
+        // Marquee bulbs positioned along card outline (visible only in dark mode)
         (function initSoftMarqueeBulbs() {
             const frame = document.getElementById('marqueeFrame');
             const layer = document.getElementById('marqueeBulbsLayer');
@@ -403,22 +703,25 @@
                 const height = frame.clientHeight;
                 if (!width || !height) return;
 
-                const inset = 14;
-                const spacing = 36;
+                const edgeOffset = 1;
+                const cornerInset = 24;
+                const spacing = 34;
                 const coords = [];
 
-                const topCount = Math.max(2, Math.round((width - inset * 2) / spacing));
+                const spanX = Math.max(40, width - cornerInset * 2);
+                const topCount = Math.max(2, Math.round(spanX / spacing));
                 for (let i = 0; i <= topCount; i++) {
-                    const x = inset + ((width - inset * 2) * i) / topCount;
-                    coords.push({ x, y: inset });
-                    coords.push({ x, y: height - inset });
+                    const x = cornerInset + (spanX * i) / topCount;
+                    coords.push({ x, y: edgeOffset });
+                    coords.push({ x, y: height - edgeOffset });
                 }
 
-                const sideCount = Math.max(2, Math.round((height - inset * 2) / spacing));
+                const spanY = Math.max(40, height - cornerInset * 2);
+                const sideCount = Math.max(2, Math.round(spanY / spacing));
                 for (let j = 1; j < sideCount; j++) {
-                    const y = inset + ((height - inset * 2) * j) / sideCount;
-                    coords.push({ x: inset, y });
-                    coords.push({ x: width - inset, y });
+                    const y = cornerInset + (spanY * j) / sideCount;
+                    coords.push({ x: edgeOffset, y });
+                    coords.push({ x: width - edgeOffset, y });
                 }
 
                 coords.forEach((pt) => {
@@ -431,12 +734,13 @@
                 });
             }
 
+            window.placeMarqueeBulbs = placeBulbs;
             placeBulbs();
             window.addEventListener('resize', placeBulbs);
 
             if (!prefersReducedMotion) {
                 setInterval(() => {
-                    if (!bulbs.length || document.hidden) return;
+                    if (!bulbs.length || document.hidden || !document.documentElement.classList.contains('dark-mode')) return;
                     bulbs.forEach((b) => {
                         const softOn = Math.random() > 0.45;
                         b.classList.toggle('is-soft-glow', softOn);
