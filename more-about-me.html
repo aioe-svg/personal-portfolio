@@ -379,55 +379,272 @@
         }
 
         .world-container {
-            max-width: 960px;
+            max-width: 1020px;
             margin: 0 auto;
             position: relative;
             z-index: 2;
         }
 
         .section-heading {
-            margin: 0 0 24px 0;
+            margin: 0 0 26px 0;
             font-size: 1.5em;
             color: var(--espresso-brown);
             text-align: center;
         }
 
-        .world-grid-2 {
+        /* Section 1: MBTI + Quick Facts Grid */
+        .identity-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 1.25fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .mbti-card {
+            background-color: var(--surface-white);
+            border: 1.5px solid var(--rosy-pink);
+            border-radius: 20px;
+            padding: 26px;
+            box-shadow: 0 10px 28px var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 14px;
+        }
+
+        .mbti-img {
+            max-width: 190px;
+            width: 100%;
+            height: auto;
+            border-radius: 14px;
+            display: block;
+        }
+
+        .mbti-title {
+            margin: 0;
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--espresso-brown);
+        }
+
+        .quick-facts-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .facts-row-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .info-card {
+            background-color: var(--surface-white);
+            border: 1.5px solid var(--rosy-pink);
+            border-radius: 20px;
+            padding: 22px 24px;
+            box-shadow: 0 10px 28px var(--card-shadow);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.35s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px var(--card-shadow-hover);
+        }
+
+        .info-card h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.08em;
+            color: var(--espresso-brown);
+        }
+
+        .info-card p {
+            margin: 0;
+            font-size: 0.9em;
+            color: var(--text-body);
+        }
+
+        .placeholder-box {
+            margin-top: 12px;
+            border: 1.5px dashed var(--rosy-pink);
+            background-color: var(--bg-cream);
+            border-radius: 14px;
+            padding: 18px 16px;
+            text-align: center;
+            font-size: 0.84em;
+            color: var(--text-body);
+            opacity: 0.85;
+        }
+
+        .swatch-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .swatch-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: var(--bg-cream);
+            border: 1px solid var(--rosy-pink);
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-size: 0.8em;
+            font-weight: 500;
+            color: var(--espresso-brown);
+        }
+
+        .swatch-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 1px solid rgba(60, 33, 21, 0.2);
+        }
+
+        /* Two-column split layout used in Section 2 and Section 5 */
+        .two-side-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .side-column-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .shelf-slots {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .shelf-slot {
+            border: 1.5px dashed var(--rosy-pink);
+            background-color: var(--bg-cream);
+            border-radius: 14px;
+            padding: 16px 10px;
+            text-align: center;
+            font-size: 0.78em;
+            font-weight: 500;
+            color: var(--espresso-brown);
+            opacity: 0.82;
+        }
+
+        .book-stack-visual {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .book-spine-slot {
+            background-color: var(--blush-pink);
+            border: 1px solid var(--rosy-pink);
+            border-left: 6px solid var(--espresso-brown);
+            border-radius: 8px 12px 12px 8px;
+            padding: 9px 14px;
+            font-size: 0.82em;
+            font-weight: 500;
+            color: var(--espresso-brown);
+        }
+
+        /* Section 3: Spotify + Music Journal */
+        .music-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .spotify-placeholder-frame {
+            margin-top: 12px;
+            min-height: 152px;
+            border: 1.5px dashed var(--rosy-pink);
+            background-color: var(--bg-cream);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 6px;
+            font-size: 0.86em;
+        }
+
+        .journal-entry-box {
+            margin-top: 12px;
+            background-color: var(--bg-cream);
+            border: 1px solid var(--rosy-pink);
+            border-radius: 14px;
+            padding: 16px;
+            font-size: 0.88em;
+        }
+
+        /* Section 4: Photography & Traditional Art */
+        .art-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 24px;
         }
 
-        .world-grid-3 {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
+        .art-frame-box {
+            margin-top: 12px;
+            aspect-ratio: 4 / 3;
+            border: 1.5px dashed var(--rosy-pink);
+            background-color: var(--bg-cream);
+            border-radius: 16px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.84em;
+            box-sizing: border-box;
         }
 
-        .world-tile {
-            background-color: var(--surface-white);
+        /* Section 5: Affirmations Jar */
+        .jar-display {
+            margin-top: 14px;
+            background-color: var(--bg-cream);
             border: 1.5px solid var(--rosy-pink);
-            border-radius: 20px;
-            padding: 26px 28px;
-            box-shadow: 0 10px 28px var(--card-shadow);
-            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.35s ease;
+            border-radius: 16px;
+            padding: 20px 18px;
+            text-align: center;
         }
 
-        .world-tile:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 14px 34px var(--card-shadow-hover);
-        }
-
-        .world-tile h3 {
-            margin: 0 0 8px 0;
-            font-size: 1.15em;
+        .jar-note-text {
+            margin: 0 0 14px 0;
+            font-size: 0.94em;
+            font-weight: 500;
             color: var(--espresso-brown);
         }
 
-        .world-tile p {
-            margin: 0;
-            font-size: 0.92em;
-            color: var(--text-body);
+        .jar-btn {
+            background-color: var(--blush-pink);
+            color: var(--espresso-brown);
+            border: 1.5px solid var(--espresso-brown);
+            border-radius: 20px;
+            padding: 7px 18px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.82em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .jar-btn:hover {
+            transform: translateY(-1px);
         }
 
         .pill-list {
@@ -461,7 +678,10 @@
         }
 
         @media (max-width: 860px) {
-            .world-grid-3 {
+            .identity-grid,
+            .two-side-grid,
+            .music-grid,
+            .art-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -474,7 +694,8 @@
             .world-card {
                 padding: 44px 22px 36px;
             }
-            .world-grid-2 {
+            .facts-row-2,
+            .shelf-slots {
                 grid-template-columns: 1fr;
             }
             .marquee-bulb {
@@ -490,7 +711,8 @@
                 display: none;
             }
             .marquee-bulb,
-            .world-tile,
+            .info-card,
+            .mbti-card,
             .back-link,
             .theme-toggle,
             .ribbon-tail,
@@ -532,50 +754,155 @@
         </div>
     </section>
 
+    <!-- 1. MBTI, Hometown, Birth Year, Zodiac, Favorite Color, etc. -->
     <section class="world-section section-cream">
         <div class="world-container">
-            <h2 class="section-heading">Hobbies &amp; Creative Moods</h2>
-            <div class="world-grid-2">
-                <article class="world-tile">
-                    <h3>Soft Aesthetics &amp; Visuals</h3>
-                    <p>I love pastel palettes, stationery-inspired layouts, clean typography, and turning everyday ideas into something cozy and thoughtful.</p>
-                    <div class="pill-list">
-                        <span class="soft-chip">Pastel Palettes</span>
-                        <span class="soft-chip">Scrapbook &amp; Stationery</span>
-                        <span class="soft-chip">Slide Decks</span>
+            <h2 class="section-heading">Little Details About Me</h2>
+            <div class="identity-grid">
+                <article class="mbti-card">
+                    <img src="infp-mbti.png" alt="Mediator INFP-T personality illustration" class="mbti-img">
+                    <h3 class="mbti-title">Mediator (INFP-T)</h3>
+                </article>
+
+                <div class="quick-facts-stack">
+                    <div class="facts-row-2">
+                        <article class="info-card">
+                            <h3>Hometown</h3>
+                            <p>Placeholder — add hometown details.</p>
+                            <div class="placeholder-box">Hometown photo placeholder</div>
+                        </article>
+
+                        <article class="info-card">
+                            <h3>Birth Year &amp; Zodiac</h3>
+                            <p><strong>Birth Year:</strong> Placeholder</p>
+                            <p><strong>Zodiac:</strong> Placeholder</p>
+                        </article>
+                    </div>
+
+                    <article class="info-card">
+                        <h3>Favorite Color Palette</h3>
+                        <p>Placeholder — add your favorite color swatches and notes.</p>
+                        <div class="swatch-row">
+                            <span class="swatch-chip"><span class="swatch-dot" style="background:#fef8ee;"></span>Color 1 Placeholder</span>
+                            <span class="swatch-chip"><span class="swatch-dot" style="background:#ffe5f2;"></span>Color 2 Placeholder</span>
+                            <span class="swatch-chip"><span class="swatch-dot" style="background:#f9d0e3;"></span>Color 3 Placeholder</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Two-Column Split: Favorites Shelf (Left) + Favorite Watch & Cozy Stacked Bookshelf (Right) -->
+    <section class="world-section section-pink">
+        <div class="world-container">
+            <h2 class="section-heading">Favorites, Watchlist &amp; Bookshelf</h2>
+            <div class="two-side-grid">
+                <article class="info-card">
+                    <h3>Favorites Shelf</h3>
+                    <p>Placeholder — pick your everyday favorites to display on this shelf.</p>
+                    <div class="shelf-slots">
+                        <div class="shelf-slot">Favorite Item 1</div>
+                        <div class="shelf-slot">Favorite Item 2</div>
+                        <div class="shelf-slot">Favorite Item 3</div>
                     </div>
                 </article>
 
-                <article class="world-tile">
-                    <h3>Learning &amp; Side Quests</h3>
-                    <p>Stepping out of my comfort zone in IT—practicing HTML &amp; CSS, exploring UI prototypes in Figma, and building small creative projects.</p>
-                    <div class="pill-list">
-                        <span class="soft-chip">HTML &amp; CSS</span>
-                        <span class="soft-chip">Figma UI</span>
-                        <span class="soft-chip">Small Experiments</span>
+                <div class="side-column-stack">
+                    <article class="info-card">
+                        <h3>Favorite Watch</h3>
+                        <p>Placeholder — add your comfort show, movie, or anime pick.</p>
+                        <div class="placeholder-box">Favorite watch note / cover placeholder</div>
+                    </article>
+
+                    <article class="info-card">
+                        <h3>Cozy Stacked Bookshelf</h3>
+                        <p>Placeholder — stack your current or favorite reads here.</p>
+                        <div class="book-stack-visual">
+                            <div class="book-spine-slot">Book Title Placeholder 01</div>
+                            <div class="book-spine-slot">Book Title Placeholder 02</div>
+                            <div class="book-spine-slot">Book Title Placeholder 03</div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Playable Spotify + Music Journal -->
+    <section class="world-section section-cream">
+        <div class="world-container">
+            <h2 class="section-heading">Soundtrack &amp; Music Journal</h2>
+            <div class="music-grid">
+                <article class="info-card">
+                    <h3>Playable Spotify</h3>
+                    <p>Placeholder — drop your Spotify track or playlist embed here.</p>
+                    <div class="spotify-placeholder-frame">
+                        <strong>Spotify Embed Placeholder</strong>
+                        <span>Add your Spotify iframe/player link when ready</span>
+                    </div>
+                </article>
+
+                <article class="info-card">
+                    <h3>Music Journal</h3>
+                    <p>Placeholder — jot down songs on repeat and how they feel.</p>
+                    <div class="journal-entry-box">
+                        <p><strong>Current Rotation:</strong> Placeholder song / artist</p>
+                        <p><strong>Journal Note:</strong> Placeholder reflection on late-night listening, study moods, or comfort tracks.</p>
                     </div>
                 </article>
             </div>
         </div>
     </section>
 
+    <!-- 4. Photography & Traditional Art Showcase Cards -->
     <section class="world-section section-pink">
         <div class="world-container">
-            <h2 class="section-heading">Little Corner Notes</h2>
-            <div class="world-grid-3">
-                <article class="world-tile">
-                    <h3>Music On Repeat</h3>
-                    <p>Calm, cozy tracks that keep my focus steady while designing layouts, organizing notes, or coding late at night.</p>
+            <h2 class="section-heading">Photography &amp; Traditional Art</h2>
+            <div class="art-grid">
+                <article class="info-card">
+                    <h3>Photography Showcase</h3>
+                    <p>Placeholder — highlight candid shots, sky views, or everyday moments.</p>
+                    <div class="art-frame-box">
+                        <strong>Photo Showcase Placeholder</strong>
+                        <span>Add your favorite photo here</span>
+                    </div>
                 </article>
 
-                <article class="world-tile">
-                    <h3>Cozy Workspaces</h3>
-                    <p>Soft lighting, neat tabs, and small visual details that make studying and creating feel less stressful.</p>
+                <article class="info-card">
+                    <h3>Traditional Art Showcase</h3>
+                    <p>Placeholder — share sketches, doodles, or physical art pieces.</p>
+                    <div class="art-frame-box">
+                        <strong>Traditional Art Placeholder</strong>
+                        <span>Add your drawing or art piece here</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Two-Column Split: Hobbies on the Left, Affirmations Jar on the Right -->
+    <section class="world-section section-cream">
+        <div class="world-container">
+            <h2 class="section-heading">Hobbies &amp; Affirmations Jar</h2>
+            <div class="two-side-grid">
+                <article class="info-card">
+                    <h3>Hobbies &amp; Little Side Quests</h3>
+                    <p>Placeholder — add your hobbies, cozy pastimes, and current side quests.</p>
+                    <div class="pill-list">
+                        <span class="soft-chip">Hobby Placeholder 1</span>
+                        <span class="soft-chip">Hobby Placeholder 2</span>
+                        <span class="soft-chip">Side Quest Placeholder</span>
+                    </div>
                 </article>
 
-                <article class="world-tile">
-                    <h3>Growing Step by Step</h3>
-                    <p>Taking things one project at a time—learning from every draft and celebrating small creative wins.</p>
+                <article class="info-card">
+                    <h3>Affirmations Jar</h3>
+                    <p>Tap the jar button to pull a gentle note (placeholders ready for your own lines).</p>
+                    <div class="jar-display">
+                        <p class="jar-note-text" id="affirmationNote">Placeholder affirmation #1 — take a deep breath and go at your own pace.</p>
+                        <button type="button" class="jar-btn" id="drawAffirmationBtn">Pull Another Note</button>
+                    </div>
                 </article>
             </div>
         </div>
@@ -740,6 +1067,25 @@
                     });
                 }, 1100);
             }
+        })();
+
+        // Interactive affirmations jar (placeholder notes)
+        (function initAffirmationsJar() {
+            const btn = document.getElementById('drawAffirmationBtn');
+            const noteEl = document.getElementById('affirmationNote');
+            if (!btn || !noteEl) return;
+
+            const notes = [
+                'Placeholder affirmation #1 — take a deep breath and go at your own pace.',
+                'Placeholder affirmation #2 — small steps still move your story forward.',
+                'Placeholder affirmation #3 — make room for rest, warmth, and quiet joy.'
+            ];
+            let index = 0;
+
+            btn.addEventListener('click', () => {
+                index = (index + 1) % notes.length;
+                noteEl.textContent = notes[index];
+            });
         })();
     </script>
 </body>
