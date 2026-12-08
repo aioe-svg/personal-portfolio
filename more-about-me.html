@@ -557,7 +557,7 @@
             color: var(--espresso-brown);
         }
 
-        /* Section 3: Spotify + Music Journal */
+        /* Section 3: Spotify + Top Songs & Albums */
         .music-grid {
             display: grid;
             grid-template-columns: 1.05fr 1fr;
@@ -581,13 +581,33 @@
             font-size: 0.86em;
         }
 
-        .journal-entry-box {
-            margin-top: 12px;
+        .music-picks-group {
+            margin-top: 14px;
+        }
+
+        .music-picks-label {
+            margin: 0 0 8px 0;
+            font-size: 0.8em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--espresso-brown);
+            opacity: 0.82;
+        }
+
+        .music-slot-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .music-slot-item {
             background-color: var(--bg-cream);
-            border: 1px solid var(--rosy-pink);
-            border-radius: 14px;
-            padding: 16px;
-            font-size: 0.88em;
+            border: 1.5px dashed var(--rosy-pink);
+            border-radius: 12px;
+            padding: 9px 14px;
+            font-size: 0.84em;
+            color: var(--text-body);
         }
 
         /* Section 4: Photography & Traditional Art */
@@ -829,10 +849,10 @@
         </div>
     </section>
 
-    <!-- 3. Playable Spotify + Music Journal -->
+    <!-- 3. Playable Spotify + Top Songs & Albums -->
     <section class="world-section section-cream">
         <div class="world-container">
-            <h2 class="section-heading">Soundtrack &amp; Music Journal</h2>
+            <h2 class="section-heading">Soundtrack, Top Songs &amp; Albums</h2>
             <div class="music-grid">
                 <article class="info-card">
                     <h3>Playable Spotify</h3>
@@ -844,11 +864,24 @@
                 </article>
 
                 <article class="info-card">
-                    <h3>Music Journal</h3>
-                    <p>Placeholder — jot down songs on repeat and how they feel.</p>
-                    <div class="journal-entry-box">
-                        <p><strong>Current Rotation:</strong> Placeholder song / artist</p>
-                        <p><strong>Journal Note:</strong> Placeholder reflection on late-night listening, study moods, or comfort tracks.</p>
+                    <h3>Top Songs &amp; Albums</h3>
+                    <p>Placeholder — add your most-played tracks and favorite albums.</p>
+
+                    <div class="music-picks-group">
+                        <p class="music-picks-label">Top Songs</p>
+                        <div class="music-slot-list">
+                            <div class="music-slot-item">Top Song 01 — Artist Placeholder</div>
+                            <div class="music-slot-item">Top Song 02 — Artist Placeholder</div>
+                            <div class="music-slot-item">Top Song 03 — Artist Placeholder</div>
+                        </div>
+                    </div>
+
+                    <div class="music-picks-group">
+                        <p class="music-picks-label">Top Albums</p>
+                        <div class="music-slot-list">
+                            <div class="music-slot-item">Top Album 01 — Artist Placeholder</div>
+                            <div class="music-slot-item">Top Album 02 — Artist Placeholder</div>
+                        </div>
                     </div>
                 </article>
             </div>
