@@ -364,9 +364,60 @@
             color: var(--text-body);
         }
 
+        /* Cute section pill navigation */
+        .world-pill-nav-wrap {
+            position: relative;
+            z-index: 5;
+            background-color: var(--bg-cream);
+            border-bottom: 1px solid var(--rosy-pink);
+            padding: 14px 20px;
+            transition: background-color 0.35s ease, border-color 0.35s ease;
+        }
+
+        .world-pill-nav {
+            max-width: 1020px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .world-nav-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            background-color: var(--surface-white);
+            color: var(--espresso-brown);
+            border: 1.5px solid var(--rosy-pink);
+            border-radius: 999px;
+            padding: 6px 15px;
+            font-size: 0.8em;
+            font-weight: 500;
+            box-shadow: 0 4px 12px var(--card-shadow);
+            transition: transform 0.2s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+        }
+
+        .world-nav-pill:hover,
+        .world-nav-pill:focus-visible {
+            background-color: var(--blush-pink);
+            border-color: var(--espresso-brown);
+            transform: translateY(-2px);
+            outline: none;
+        }
+
+        .world-nav-pill.is-active {
+            background-color: var(--ribbon-bg);
+            border-color: var(--ribbon-border);
+            font-weight: 600;
+        }
+
         .world-section {
             position: relative;
             padding: 64px 24px;
+            scroll-margin-top: 64px;
             transition: background-color 0.35s ease;
         }
 
@@ -736,7 +787,8 @@
             .back-link,
             .theme-toggle,
             .ribbon-tail,
-            .ribbon-center {
+            .ribbon-center,
+            .world-nav-pill {
                 transition: none !important;
             }
         }
@@ -774,8 +826,18 @@
         </div>
     </section>
 
+    <nav class="world-pill-nav-wrap" aria-label="My World Sections">
+        <div class="world-pill-nav" id="worldPillNav">
+            <a href="#section-details" class="world-nav-pill is-active" aria-current="true"><span aria-hidden="true">&#9752;&#65038;</span> Details</a>
+            <a href="#section-favorites" class="world-nav-pill">Favorites &amp; Shelf</a>
+            <a href="#section-music" class="world-nav-pill">Top Songs &amp; Albums</a>
+            <a href="#section-art" class="world-nav-pill">Photo &amp; Art</a>
+            <a href="#section-hobbies" class="world-nav-pill">Hobbies &amp; Jar</a>
+        </div>
+    </nav>
+
     <!-- 1. MBTI, Hometown, Birth Year, Zodiac, Favorite Color, etc. -->
-    <section class="world-section section-cream">
+    <section id="section-details" class="world-section section-cream">
         <div class="world-container">
             <h2 class="section-heading">Little Details About Me</h2>
             <div class="identity-grid">
@@ -814,7 +876,7 @@
     </section>
 
     <!-- 2. Two-Column Split: Favorites Shelf (Left) + Favorite Watch & Cozy Stacked Bookshelf (Right) -->
-    <section class="world-section section-pink">
+    <section id="section-favorites" class="world-section section-pink">
         <div class="world-container">
             <h2 class="section-heading">Favorites, Watchlist &amp; Bookshelf</h2>
             <div class="two-side-grid">
@@ -850,7 +912,7 @@
     </section>
 
     <!-- 3. Playable Spotify + Top Songs & Albums -->
-    <section class="world-section section-cream">
+    <section id="section-music" class="world-section section-cream">
         <div class="world-container">
             <h2 class="section-heading">Soundtrack, Top Songs &amp; Albums</h2>
             <div class="music-grid">
@@ -889,7 +951,7 @@
     </section>
 
     <!-- 4. Photography & Traditional Art Showcase Cards -->
-    <section class="world-section section-pink">
+    <section id="section-art" class="world-section section-pink">
         <div class="world-container">
             <h2 class="section-heading">Photography &amp; Traditional Art</h2>
             <div class="art-grid">
@@ -915,7 +977,7 @@
     </section>
 
     <!-- 5. Two-Column Split: Hobbies on the Left, Affirmations Jar on the Right -->
-    <section class="world-section section-cream">
+    <section id="section-hobbies" class="world-section section-cream">
         <div class="world-container">
             <h2 class="section-heading">Hobbies &amp; Affirmations Jar</h2>
             <div class="two-side-grid">
@@ -1020,6 +1082,52 @@
             toggleBtn.addEventListener('click', () => {
                 applyTheme(!document.documentElement.classList.contains('dark-mode'));
             });
+        })();
+
+        // Active pill highlight on scroll
+        (function initSectionPillNav() {
+            const pills = Array.from(document.querySelectorAll('.world-nav-pill'));
+            const sections = pills
+                .map((pill) => {
+                    const id = (pill.getAttribute('href') || '').slice(1);
+                    return { pill, section: document.getElementById(id) };
+                })
+                .filter((item) => item.section);
+
+            if (!sections.length) return;
+
+            function setActivePill(activePill) {
+                pills.forEach((p) => {
+                    const isMatch = p === activePill;
+                    p.classList.toggle('is-active', isMatch);
+                    if (isMatch) {
+                        p.setAttribute('aria-current', 'true');
+                    } else {
+                        p.removeAttribute('aria-current');
+                    }
+                });
+            }
+
+            pills.forEach((pill) => {
+                pill.addEventListener('click', () => setActivePill(pill));
+            });
+
+            if (!('IntersectionObserver' in window)) return;
+
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    const visible = entries
+                        .filter((entry) => entry.isIntersecting)
+                        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+                    if (visible.length) {
+                        const match = sections.find((item) => item.section === visible[0].target);
+                        if (match) setActivePill(match.pill);
+                    }
+                },
+                { rootMargin: '-18% 0px -65% 0px', threshold: 0.05 }
+            );
+
+            sections.forEach((item) => observer.observe(item.section));
         })();
 
         // Marquee bulbs positioned along card outline (visible only in dark mode, skipping behind ribbon badge)
